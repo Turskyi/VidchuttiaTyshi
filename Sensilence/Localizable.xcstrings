@@ -1,0 +1,238 @@
+{
+  "sourceLanguage" : "uk",
+  "strings" : {
+    "«Відчуття.Тиші»" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Відчуття.Тиші» (Sense.Of.Silence)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Відчуття.Тиші»"
+          }
+        }
+      }
+    },
+    "«Відчуття.Тиші» — український рок-гурт, створений 10 вересня 2004 року в Запоріжжі." : {
+
+    },
+    "%@ %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%@ • %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ • %2$@"
+          }
+        }
+      }
+    },
+    "%lld" : {
+
+    },
+    "%lld pt" : {
+
+    },
+    "%lld треків" : {
+
+    },
+    "• КАРАОКЕ" : {
+
+    },
+    "A-" : {
+
+    },
+    "A+" : {
+
+    },
+    "About" : {
+
+    },
+    "Apple Music" : {
+
+    },
+    "dmytro@turskyi.com" : {
+
+    },
+    "EN" : {
+
+    },
+    "OK" : {
+
+    },
+    "Sense.Of.Silence" : {
+
+    },
+    "Song Lyrics" : {
+
+    },
+    "UA" : {
+
+    },
+    "YouTube" : {
+
+    },
+    "Zigmund Afraid" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zigmund Afraid"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zigmund Afraid"
+          }
+        }
+      }
+    },
+    "Англомовний електронний/рок сайд-проєкт" : {
+
+    },
+    "Відчуття.Тиші" : {
+
+    },
+    "Гурт заснували вокаліст Євген Довгий, барабанщик Дмитро Сандуленко та гітарист Семен Барабанов. У музиці гурту поєднуються інді-рокові балади й альтернативний рок із прогресивними експериментами; її ліричність контрастує з гучнішим, жорсткішим звучанням." : {
+
+    },
+    "Для цього треку немає тексту." : {
+
+    },
+    "Закрити" : {
+
+    },
+    "Караоке" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karaoke"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Караоке"
+          }
+        }
+      }
+    },
+    "КАРАОКЕ" : {
+
+    },
+    "Оригінал" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Original"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оригінал"
+          }
+        }
+      }
+    },
+    "Офіційні Альбоми" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Official Albums"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Офіційні Альбоми"
+          }
+        }
+      }
+    },
+    "Підтримка" : {
+
+    },
+    "Підтримка та Контакти" : {
+
+    },
+    "Повідомити розробника" : {
+
+    },
+    "Помилка" : {
+
+    },
+    "Посилання" : {
+
+    },
+    "Про гурт" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About the Band"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Про гурт"
+          }
+        }
+      }
+    },
+    "ТЕКСТ" : {
+
+    },
+    "Текст пісні" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Song Lyrics"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текст пісні"
+          }
+        }
+      }
+    },
+    "Фан-застосунок / Fan App" : {
+
+    },
+    "Цей застосунок створений для знайомства з творчістю гурту «Відчуття.Тиші» та проєкту Zigmund Afraid. Для найкращої якості звуку та фінансової підтримки гурту, будь ласка, слухайте нас на офіційних платформах:" : {
+
+    },
+    "Якщо у вас є запитання, пропозиції або знайшли помилку, зв'яжіться з розробником:" : {
+
+    }
+  },
+  "version" : "1.0"
+}

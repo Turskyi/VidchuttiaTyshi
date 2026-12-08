@@ -1,0 +1,45 @@
+# Xcode
+build/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcuserstate
+*.xcbkptlist
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100
+.Trashes
+
+# Secrets & Credentials
+*.pem
+*.p12
+*.mobileprovision
+*.key
+*.keystore
+.env
+.env.*
+*.xcconfig
+GoogleService-Info.plist
+fastlane/
+*.p8
+
+# Archives & Distribution
+*.ipa
+*.dSYM.zip
+*.xcarchive
+
+# Logs & Temp
+*.log
+*.tmp
+*.swp
+.idea/
+.vscode/
