@@ -40,14 +40,12 @@ final class AudioPlayerService: NSObject, @unchecked Sendable {
     }
 
     private func setupAudioSession() {
-        DispatchQueue.global(qos: .userInitiated).async {
-            do {
-                let session = AVAudioSession.sharedInstance()
-                try session.setCategory(.playback, mode: .default, options: [])
-                try session.setActive(true, options: [])
-            } catch {
-                print("Failed to configure AVAudioSession asynchronously: \(error)")
-            }
+        do {
+            let session = AVAudioSession.sharedInstance()
+            try session.setCategory(.playback, mode: .default, options: [])
+            try session.setActive(true, options: [])
+        } catch {
+            handlePlaybackError("Unable to configure audio playback: \(error.localizedDescription)")
         }
     }
 
