@@ -9,6 +9,7 @@ Fan app for the rock band «Відчуття.Тиші» / Sense.Of.Silence from 
 ## Features
 - **Albums & Songs**: Browse all official albums by «Відчуття.Тиші» and single songs by Zigmund Afraid.
 - **Full-Screen Lyrics**: Sing along with full-screen formatted Ukrainian and English lyrics.
+- **Home Screen Lyric Quote Widget**: Read a rotating lyric excerpt, tap to open and play its song, or shuffle to another quote.
 - **Karaoke Switch**: Toggle seamlessly between original track and instrumental track from the exact same timestamp without rewinding.
 - **Background & Lock Screen Control**: Integrated with `AVPlayer`, `MPNowPlayingInfoCenter`, and Remote Command Center for background audio playback and control.
 - **Offline Fallback & SwiftData Caching**: Caches metadata in `SwiftData` and on-demand audio for offline listening, with bundled offline fallback data matching the Android release.
