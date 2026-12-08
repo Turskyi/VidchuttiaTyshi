@@ -12,7 +12,7 @@ Every AI Agent working on this repository MUST strictly follow these rules.
    - Do NOT commit, push, delete files, or rename/move files without explicit confirmation from the user. Work in place and report diffs clearly.
 3. **Data Authenticity**:
    - Do NOT invent song titles, lyrics, audio URLs, covers, album names, band history, or links.
-   - Copy ONLY from Android source (`/Users/dmytro/development/Android/Java/personal/production_projects/SenseOfSilence`) or website DB (`/Users/dmytro/development/web/nextjs/sensilence`).
+   - Copy ONLY from website DB (`/Users/dmytro/development/web/nextjs/sensilence`).
 4. **No Third-Party Monetization or Auth**:
    - Absolutely NO user login, subscription, payments, Clerk, Stripe, OpenAI, user accounts, or Firebase Analytics on iOS. The app is 100% public and read-only.
 5. **SwiftUI & State Management**:
