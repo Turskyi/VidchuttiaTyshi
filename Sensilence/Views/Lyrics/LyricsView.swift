@@ -64,29 +64,67 @@ struct LyricsView: View {
                 // Lyrics Content or Fallback Image
                 if let lyrics = song.lyrics, !lyrics.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                     ScrollViewReader { proxy in
-                        ScrollView {
-                            VStack(alignment: .leading, spacing: 12) {
-                                Text(lyrics)
-                                    .font(.system(size: fontSize, weight: .medium, design: .default))
-                                    .foregroundColor(.white)
-                                    .lineSpacing(6)
-                                    .multilineTextAlignment(.leading)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .id("topLyrics")
+                        ZStack(alignment: .bottom) {
+                            ScrollView {
+                                VStack(alignment: .leading, spacing: 12) {
+                                    Text(lyrics)
+                                        .font(.system(size: fontSize, weight: .medium, design: .default))
+                                        .foregroundColor(.white)
+                                        .lineSpacing(6)
+                                        .multilineTextAlignment(.leading)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .id("topLyrics")
+                                }
+                                .padding(24)
                             }
-                            .padding(24)
-                        }
-                        .onChange(of: playerService.currentTime) { _, newTime in
-                            if isAutoScrollEnabled, playerService.duration > 0 {
-                                // Best-effort smooth scroll approximation based on playback progress
-                                let progress = newTime / playerService.duration
-                                if progress > 0.05 {
-                                    withAnimation(.smooth) {
-                                        proxy.scrollTo("topLyrics", anchor: UnitPoint(x: 0, y: progress))
+                            .simultaneousGesture(
+                                DragGesture(minimumDistance: 5)
+                                    .onChanged { _ in
+                                        if isAutoScrollEnabled {
+                                            isAutoScrollEnabled = false
+                                        }
+                                    }
+                            )
+                            .onChange(of: playerService.currentTime) { _, newTime in
+                                if isAutoScrollEnabled, playerService.duration > 0 {
+                                    // Best-effort smooth scroll approximation based on playback progress
+                                    let progress = newTime / playerService.duration
+                                    if progress > 0.05 {
+                                        withAnimation(.smooth) {
+                                            proxy.scrollTo("topLyrics", anchor: UnitPoint(x: 0, y: progress))
+                                        }
                                     }
                                 }
                             }
+
+                            if !isAutoScrollEnabled {
+                                Button {
+                                    isAutoScrollEnabled = true
+                                    if playerService.duration > 0 {
+                                        let progress = playerService.currentTime / playerService.duration
+                                        withAnimation(.smooth) {
+                                            proxy.scrollTo("topLyrics", anchor: UnitPoint(x: 0, y: progress))
+                                        }
+                                    }
+                                } label: {
+                                    HStack(spacing: 6) {
+                                        Image(systemName: "arrow.down.circle.fill")
+                                        Text("Відновити автопрокручування")
+                                    }
+                                    .font(.caption)
+                                    .fontWeight(.bold)
+                                    .padding(.horizontal, 14)
+                                    .padding(.vertical, 8)
+                                    .background(Color.brandRed)
+                                    .foregroundColor(.white)
+                                    .cornerRadius(20)
+                                    .shadow(color: .black.opacity(0.4), radius: 6, x: 0, y: 3)
+                                }
+                                .padding(.bottom, 16)
+                                .transition(.move(edge: .bottom).combined(with: .opacity))
+                            }
                         }
+                        .animation(.easeInOut(duration: 0.25), value: isAutoScrollEnabled)
                     }
                 } else {
                     // Fallback to Cover Artwork if song has no lyrics
@@ -112,44 +150,59 @@ struct LyricsView: View {
                     }
                 }
 
-                // Bottom Toolbar (Font Size Controls)
+                // Bottom Toolbar (Font Size Controls & Auto-scroll Toggle)
                 HStack {
-                    Button {
-                        if fontSize > 12 { fontSize -= 2 }
-                    } label: {
-                        HStack(spacing: 4) {
+                    HStack(spacing: 8) {
+                        Button {
+                            if fontSize > 12 { fontSize -= 2 }
+                        } label: {
                             Text("A-")
                                 .font(.headline)
                                 .fontWeight(.bold)
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 6)
+                                .background(Color.white.opacity(0.12))
+                                .foregroundColor(.white)
+                                .cornerRadius(6)
                         }
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 6)
-                        .background(Color.white.opacity(0.12))
-                        .foregroundColor(.white)
-                        .cornerRadius(6)
+
+                        Text("\(Int(fontSize)) pt")
+                            .font(.caption)
+                            .foregroundColor(.lightGreyText)
+                            .frame(minWidth: 40)
+
+                        Button {
+                            if fontSize < 36 { fontSize += 2 }
+                        } label: {
+                            Text("A+")
+                                .font(.headline)
+                                .fontWeight(.bold)
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 6)
+                                .background(Color.white.opacity(0.12))
+                                .foregroundColor(.white)
+                                .cornerRadius(6)
+                        }
                     }
 
                     Spacer()
 
-                    Text("\(Int(fontSize)) pt")
-                        .font(.caption)
-                        .foregroundColor(.lightGreyText)
-
-                    Spacer()
-
-                    Button {
-                        if fontSize < 36 { fontSize += 2 }
-                    } label: {
-                        HStack(spacing: 4) {
-                            Text("A+")
-                                .font(.headline)
-                                .fontWeight(.bold)
+                    if let lyrics = song.lyrics, !lyrics.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                        Button {
+                            isAutoScrollEnabled.toggle()
+                        } label: {
+                            HStack(spacing: 4) {
+                                Image(systemName: isAutoScrollEnabled ? "arrow.down.circle.fill" : "arrow.down.circle")
+                                Text("Автопрокручування")
+                            }
+                            .font(.caption)
+                            .fontWeight(.bold)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 6)
+                            .background(isAutoScrollEnabled ? Color.brandRed.opacity(0.8) : Color.white.opacity(0.12))
+                            .foregroundColor(.white)
+                            .cornerRadius(6)
                         }
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 6)
-                        .background(Color.white.opacity(0.12))
-                        .foregroundColor(.white)
-                        .cornerRadius(6)
                     }
                 }
                 .padding(.horizontal, 20)
@@ -170,3 +223,4 @@ struct LyricsView: View {
         }
     }
 }
+

@@ -1,6 +1,40 @@
 {
   "sourceLanguage" : "uk",
   "strings" : {
+    "Автопрокручування" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto-scrolling"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Автопрокручування"
+          }
+        }
+      }
+    },
+    "Відновити автопрокручування" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resume auto-scrolling"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відновити автопрокручування"
+          }
+        }
+      }
+    },
     "«Відчуття.Тиші»" : {
       "extractionState" : "manual",
       "localizations" : {
