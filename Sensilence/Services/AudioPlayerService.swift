@@ -221,6 +221,23 @@ final class AudioPlayerService: NSObject, @unchecked Sendable {
         nowPlayingInfo[MPNowPlayingInfoPropertyPlaybackRate] = isPlaying ? 1.0 : 0.0
 
         MPNowPlayingInfoCenter.default().nowPlayingInfo = nowPlayingInfo
+
+        if let coverUrlStr = song.resolvedCoverUrl, let url = URL(string: coverUrlStr) {
+            Task.detached(priority: .background) {
+                guard let data = try? Data(contentsOf: url),
+                      let image = UIImage(data: data) else { return }
+
+                let artwork = MPMediaItemArtwork(boundsSize: image.size) { _ in image }
+
+                await MainActor.run {
+                    if self.currentSong?.id == song.id {
+                        var info = MPNowPlayingInfoCenter.default().nowPlayingInfo ?? [:]
+                        info[MPMediaItemPropertyArtwork] = artwork
+                        MPNowPlayingInfoCenter.default().nowPlayingInfo = info
+                    }
+                }
+            }
+        }
     }
 
     private func setupInterruptionObserver() {
