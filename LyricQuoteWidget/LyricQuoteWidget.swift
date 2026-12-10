@@ -99,13 +99,78 @@ private struct LyricQuoteProvider: TimelineProvider {
     }
 }
 
+private func currentLanguage() -> String {
+    let saved = UserDefaults(suiteName: "group.io.github.turskyi.Sensilence")?.string(forKey: "appLanguage")
+        ?? UserDefaults.standard.string(forKey: "appLanguage")
+        ?? "uk"
+    return saved
+}
+
+private func localizedAlbumTitle(slug: String, fallback: String, lang: String) -> String {
+    if lang == "uk" {
+        return fallback
+    } else {
+        switch slug {
+        case "vidchuttya-tyshi-lp": return "Відчуття.Тиші LP (Sense.of.Silence LP)"
+        case "crime": return "Злочин (Crime)"
+        case "zombi": return "Zombie"
+        case "bonus": return "Singles"
+        case "zigmund-afraid": return "Zigmund Afraid"
+        default: return fallback
+        }
+    }
+}
+
+private func localizedSongTitle(_ title: String, lang: String) -> String {
+    if lang == "uk" {
+        if title == "Singles" || title == "Bonus Track" { return "Сингли" }
+        return title
+    }
+
+    let englishTitles: [String: String] = [
+        "Зима": "Зима (Winter)",
+        "Noli Respicere": "Noli Respicere",
+        "Востаннє": "Востаннє (Last time)",
+        "Смак Мого Забуття": "Смак Мого Забуття (Taste of My Oblivion)",
+        "Промені": "Промені (Rays)",
+        "Безодня": "Безодня (Abyss)",
+        "Не край": "Не край (Not the end)",
+        "Знову Страх": "Знову Страх (Fear again)",
+        "Навпіл": "Навпіл (In half)",
+        "Зап'ястя": "Зап'ястя (Wrist)",
+        "Падаю": "Падаю (Falling)",
+        "Навесні": "Навесні (In the spring)",
+        "Алєся (Пєсняри cover)": "Alesia (Pesniary cover)",
+        "До Астарти": "To Astarta",
+        "angelscream": "angelscream",
+        "Зомбі (album version)": "Zombie (album version)",
+        "Не хотів": "Не хотів (Did not want)",
+        "Злочин": "Злочин (Crime)",
+        "Зомбі": "Zombie",
+        "Зомбі (aContrari Post-Apocalyptic Dubstep Mix)": "Zombie (aContrari Post-Apocalyptic Dubstep Mix)",
+        "ゾンビ": "ゾンビ (Zombie)",
+        "Зомбі (instrumental)": "Zombie (instrumental)",
+        "Noli Respicere (Culturno rmx)": "Noli Respicere (Culturno rmx)",
+        "Відлітай (demo)": "Відлітай (Fly away, demo)",
+        "шепіт": "шепіт (whisper)",
+        "Число ненависті": "Число ненависті (Hate number)",
+        "Abroad": "Abroad",
+        "Abroad (Retroflex Encoded)": "Abroad (Retroflex Encoded)",
+        "Pleasure was mine (∞)": "Pleasure was mine (∞)",
+        "Bonus Track": "Singles",
+        "Сингли": "Singles"
+    ]
+    return englishTitles[title] ?? title
+}
+
 private struct LyricQuoteWidgetView: View {
     let entry: LyricQuoteEntry
+    let lang = currentLanguage()
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text("ЛІРИЧНА ЦИТАТА")
+                Text(lang == "uk" ? "ЛІРИЧНА ЦИТАТА" : "LYRIC QUOTE")
                     .font(.system(size: 10, weight: .semibold, design: .rounded))
                     .tracking(1.2)
                     .foregroundStyle(.white.opacity(0.65))
@@ -120,7 +185,7 @@ private struct LyricQuoteWidgetView: View {
                         .background(.white.opacity(0.12), in: Circle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Інша цитата")
+                .accessibilityLabel(lang == "uk" ? "Інша цитата" : "Shuffle quote")
             }
 
             Spacer(minLength: 0)
@@ -136,12 +201,12 @@ private struct LyricQuoteWidgetView: View {
 
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(entry.quote.songTitle)
+                    Text(localizedSongTitle(entry.quote.songTitle, lang: lang))
                         .font(.system(.subheadline, weight: .bold))
                         .foregroundStyle(.white)
                         .lineLimit(1)
 
-                    Text(entry.quote.albumTitle)
+                    Text(localizedAlbumTitle(slug: entry.quote.albumSlug, fallback: entry.quote.albumTitle, lang: lang))
                         .font(.system(.caption, weight: .regular))
                         .foregroundStyle(.white.opacity(0.62))
                         .lineLimit(1)
@@ -157,7 +222,7 @@ private struct LyricQuoteWidgetView: View {
                             .frame(width: 40, height: 40)
                             .background(.white.opacity(0.14), in: Circle())
                     }
-                    .accessibilityLabel("Відтворити пісню")
+                    .accessibilityLabel(lang == "uk" ? "Відтворити пісню" : "Play song")
                 }
             }
         }
@@ -180,8 +245,8 @@ struct LyricQuoteWidget: Widget {
         StaticConfiguration(kind: Self.kind, provider: LyricQuoteProvider()) { entry in
             LyricQuoteWidgetView(entry: entry)
         }
-        .configurationDisplayName("Лірична цитата")
-        .description("Цитата з пісні гурту «Відчуття.Тиші».")
+        .configurationDisplayName(currentLanguage() == "uk" ? "Лірична цитата" : "Lyric Quote")
+        .description(currentLanguage() == "uk" ? "Цитата з пісні гурту «Відчуття.Тиші»." : "Lyric quote from the band «Відчуття.Тиші».")
         .supportedFamilies([.systemMedium, .systemLarge])
     }
 }

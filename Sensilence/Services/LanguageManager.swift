@@ -20,13 +20,16 @@ final class LanguageManager: @unchecked Sendable {
 
     var currentLanguage: AppLanguage {
         didSet {
+            UserDefaults(suiteName: "group.io.github.turskyi.Sensilence")?.set(currentLanguage.rawValue, forKey: "appLanguage")
             UserDefaults.standard.set(currentLanguage.rawValue, forKey: "appLanguage")
         }
     }
 
     private init() {
         // Default to Ukrainian (.uk)
-        let saved = UserDefaults.standard.string(forKey: "appLanguage") ?? "uk"
+        let saved = UserDefaults(suiteName: "group.io.github.turskyi.Sensilence")?.string(forKey: "appLanguage")
+            ?? UserDefaults.standard.string(forKey: "appLanguage")
+            ?? "uk"
         self.currentLanguage = AppLanguage(rawValue: saved) ?? .uk
     }
 
