@@ -55,13 +55,14 @@ struct FullPlayerView: View {
 
                         // Song Details
                         VStack(spacing: 6) {
-                            Text(song.title)
+                            Text(verbatim: langManager.localizedSongTitle(song.title))
                                 .font(.title2)
                                 .fontWeight(.bold)
                                 .foregroundColor(.white)
                                 .multilineTextAlignment(.center)
 
-                            Text("\(song.band.displayName) \(song.album != nil ? "— \(song.album!.title)" : "")")
+                            let albumTitle = song.album != nil ? langManager.localizedAlbumTitle(slug: song.album!.slug, fallback: song.album!.title) : ""
+                            Text(verbatim: "\(song.band.displayName)\(song.album != nil ? " — \(albumTitle)" : "")")
                                 .font(.subheadline)
                                 .foregroundColor(.lightGreyText)
                                 .multilineTextAlignment(.center)
@@ -76,7 +77,7 @@ struct FullPlayerView: View {
                                         playerService.toggleKaraoke()
                                     }
                                 } label: {
-                                    Text(langManager.originalButton)
+                                    Text(verbatim: langManager.originalButton)
                                         .font(.subheadline)
                                         .fontWeight(.semibold)
                                         .frame(maxWidth: .infinity)
@@ -92,7 +93,7 @@ struct FullPlayerView: View {
                                 } label: {
                                     HStack(spacing: 4) {
                                         Image(systemName: "mic.fill")
-                                        Text(langManager.karaokeButton)
+                                        Text(verbatim: langManager.karaokeButton)
                                     }
                                     .font(.subheadline)
                                     .fontWeight(.semibold)
@@ -120,9 +121,9 @@ struct FullPlayerView: View {
                             .accentColor(.brandRed)
 
                             HStack {
-                                Text(formatTime(playerService.currentTime))
+                                Text(verbatim: formatTime(playerService.currentTime))
                                 Spacer()
-                                Text(formatTime(playerService.duration))
+                                Text(verbatim: formatTime(playerService.duration))
                             }
                             .font(.caption)
                             .foregroundColor(.lightGreyText)
@@ -180,7 +181,7 @@ struct FullPlayerView: View {
                             } label: {
                                 HStack(spacing: 6) {
                                     Image(systemName: "text.quote")
-                                    Text(langManager.lyricsButton)
+                                    Text(verbatim: langManager.lyricsButton)
                                 }
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundColor(.white)

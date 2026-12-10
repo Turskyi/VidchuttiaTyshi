@@ -170,7 +170,7 @@ private struct LyricQuoteWidgetView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text(lang == "uk" ? "ЛІРИЧНА ЦИТАТА" : "LYRIC QUOTE")
+                Text(verbatim: lang == "uk" ? "ЛІРИЧНА ЦИТАТА" : "LYRIC QUOTE")
                     .font(.system(size: 10, weight: .semibold, design: .rounded))
                     .tracking(1.2)
                     .foregroundStyle(.white.opacity(0.65))
@@ -190,7 +190,7 @@ private struct LyricQuoteWidgetView: View {
 
             Spacer(minLength: 0)
 
-            Text(entry.quote.text)
+            Text(verbatim: entry.quote.text)
                 .font(.system(.title3, design: .serif, weight: .medium))
                 .foregroundStyle(.white)
                 .lineLimit(4)
@@ -201,12 +201,12 @@ private struct LyricQuoteWidgetView: View {
 
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(localizedSongTitle(entry.quote.songTitle, lang: lang))
+                    Text(verbatim: localizedSongTitle(entry.quote.songTitle, lang: lang))
                         .font(.system(.subheadline, weight: .bold))
                         .foregroundStyle(.white)
                         .lineLimit(1)
 
-                    Text(localizedAlbumTitle(slug: entry.quote.albumSlug, fallback: entry.quote.albumTitle, lang: lang))
+                    Text(verbatim: localizedAlbumTitle(slug: entry.quote.albumSlug, fallback: entry.quote.albumTitle, lang: lang))
                         .font(.system(.caption, weight: .regular))
                         .foregroundStyle(.white.opacity(0.62))
                         .lineLimit(1)

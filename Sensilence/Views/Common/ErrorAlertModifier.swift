@@ -30,16 +30,23 @@ struct ErrorAlertModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .alert(LanguageManager.shared.errorTitle, isPresented: $isPresented) {
-                Button(LanguageManager.shared.supportButton) {
+            .alert(Text(verbatim: LanguageManager.shared.errorTitle), isPresented: $isPresented) {
+                Button {
                     UIApplication.shared.open(supportURL)
+                } label: {
+                    Text(verbatim: LanguageManager.shared.supportButton)
                 }
-                Button(LanguageManager.shared.reportDeveloperButton) {
+                Button {
                     UIApplication.shared.open(reportEmailURL)
+                } label: {
+                    Text(verbatim: LanguageManager.shared.reportDeveloperButton)
                 }
-                Button("OK", role: .cancel) {}
+                Button(role: .cancel) {
+                } label: {
+                    Text(verbatim: "OK")
+                }
             } message: {
-                Text(errorMessage ?? LanguageManager.shared.unexpectedError)
+                Text(verbatim: errorMessage ?? LanguageManager.shared.unexpectedError)
             }
     }
 }

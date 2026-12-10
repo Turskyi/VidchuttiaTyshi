@@ -30,19 +30,19 @@ struct MiniPlayerView: View {
 
                 // Info
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(song.title)
+                    Text(verbatim: langManager.localizedSongTitle(song.title))
                         .font(.subheadline)
                         .fontWeight(.semibold)
                         .foregroundColor(.white)
                         .lineLimit(1)
 
                     HStack(spacing: 4) {
-                        Text(song.band.displayName)
+                        Text(verbatim: song.band.displayName)
                             .font(.caption)
                             .foregroundColor(.lightGreyText)
 
                         if playerService.isKaraokeMode {
-                            Text("• \(langManager.karaokeBadge)")
+                            Text(verbatim: "• \(langManager.karaokeBadge)")
                                 .font(.caption2)
                                 .fontWeight(.bold)
                                 .foregroundColor(.brandRed)

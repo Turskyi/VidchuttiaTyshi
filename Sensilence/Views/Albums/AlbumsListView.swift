@@ -18,7 +18,7 @@ struct AlbumsListView: View {
                         Button {
                             langManager.currentLanguage = langManager.currentLanguage == .uk ? .en : .uk
                         } label: {
-                            Text(langManager.currentLanguage == .uk ? "UA" : "EN")
+                            Text(verbatim: langManager.currentLanguage == .uk ? "UA" : "EN")
                                 .font(.subheadline.weight(.bold))
                                 .foregroundColor(.white)
                                 .padding(.horizontal, 16)
@@ -35,7 +35,7 @@ struct AlbumsListView: View {
                         } label: {
                             HStack(spacing: 6) {
                                 Image(systemName: "info.circle.fill")
-                                Text(langManager.currentLanguage == .uk ? "Про гурт" : "About")
+                                Text(verbatim: langManager.aboutBandTitle)
                             }
                             .font(.subheadline.weight(.semibold))
                             .foregroundColor(.white)

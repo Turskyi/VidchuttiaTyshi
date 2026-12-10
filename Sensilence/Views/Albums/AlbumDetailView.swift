@@ -40,13 +40,13 @@ struct AlbumDetailView: View {
                         .shadow(color: .black.opacity(0.8), radius: 8, x: 0, y: 4)
                     }
 
-                    Text(langManager.localizedAlbumTitle(slug: album.slug, fallback: album.title))
+                    Text(verbatim: langManager.localizedAlbumTitle(slug: album.slug, fallback: album.title))
                         .font(.title)
                         .fontWeight(.bold)
                         .foregroundColor(.white)
                         .multilineTextAlignment(.center)
 
-                    Text("\(album.band.displayName) • \(langManager.trackCountString(sortedSongs.count))")
+                    Text(verbatim: "\(album.band.displayName) • \(langManager.trackCountString(sortedSongs.count))")
                         .font(.subheadline)
                         .foregroundColor(.lightGreyText)
                 }
@@ -105,7 +105,7 @@ struct SongRowView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(langManager.localizedSongTitle(song.title))
+                    Text(verbatim: langManager.localizedSongTitle(song.title))
                         .font(.body)
                         .fontWeight(isCurrentSong ? .bold : .medium)
                         .foregroundColor(isCurrentSong ? .brandRed : .white)
@@ -113,7 +113,7 @@ struct SongRowView: View {
 
                     HStack(spacing: 6) {
                         if song.hasKaraoke {
-                            Text(langManager.karaokeBadge)
+                            Text(verbatim: langManager.karaokeBadge)
                                 .font(.caption2)
                                 .fontWeight(.bold)
                                 .padding(.horizontal, 5)
@@ -124,7 +124,7 @@ struct SongRowView: View {
                         }
 
                         if song.hasLyrics {
-                            Text(langManager.lyricsBadge)
+                            Text(verbatim: langManager.lyricsBadge)
                                 .font(.caption2)
                                 .fontWeight(.semibold)
                                 .padding(.horizontal, 5)

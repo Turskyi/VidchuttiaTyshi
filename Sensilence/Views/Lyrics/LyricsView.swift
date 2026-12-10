@@ -28,12 +28,12 @@ struct LyricsView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(song.title)
+                        Text(verbatim: langManager.localizedSongTitle(song.title))
                             .font(.headline)
                             .foregroundColor(.white)
                             .lineLimit(1)
 
-                        Text(song.band.displayName)
+                        Text(verbatim: song.band.displayName)
                             .font(.caption)
                             .foregroundColor(.lightGreyText)
                     }
@@ -46,7 +46,7 @@ struct LyricsView: View {
                         } label: {
                             HStack(spacing: 4) {
                                 Image(systemName: "mic.fill")
-                                Text(playerService.isKaraokeMode ? langManager.karaokeButton : langManager.originalButton)
+                                Text(verbatim: playerService.isKaraokeMode ? langManager.karaokeButton : langManager.originalButton)
                             }
                             .font(.caption)
                             .fontWeight(.bold)
@@ -110,7 +110,7 @@ struct LyricsView: View {
                                 } label: {
                                     HStack(spacing: 6) {
                                         Image(systemName: "arrow.down.circle.fill")
-                                        Text(langManager.currentLanguage == .uk ? "Відновити автопрокручування" : "Resume Auto-scrolling")
+                                        Text(verbatim: langManager.resumeAutoScrollButton)
                                     }
                                     .font(.caption)
                                     .fontWeight(.bold)
@@ -144,7 +144,7 @@ struct LyricsView: View {
                             .cornerRadius(16)
                         }
 
-                        Text(langManager.noLyricsMessage)
+                        Text(verbatim: langManager.noLyricsMessage)
                             .font(.subheadline)
                             .foregroundColor(.lightGreyText)
                         Spacer()
@@ -157,7 +157,7 @@ struct LyricsView: View {
                         Button {
                             if fontSize > 12 { fontSize -= 2 }
                         } label: {
-                            Text("A-")
+                            Text(verbatim: "A-")
                                 .font(.headline)
                                 .fontWeight(.bold)
                                 .padding(.horizontal, 12)
@@ -167,7 +167,7 @@ struct LyricsView: View {
                                 .cornerRadius(6)
                         }
 
-                        Text("\(Int(fontSize)) pt")
+                        Text(verbatim: "\(Int(fontSize)) pt")
                             .font(.caption)
                             .foregroundColor(.lightGreyText)
                             .frame(minWidth: 40)
@@ -175,7 +175,7 @@ struct LyricsView: View {
                         Button {
                             if fontSize < 36 { fontSize += 2 }
                         } label: {
-                            Text("A+")
+                            Text(verbatim: "A+")
                                 .font(.headline)
                                 .fontWeight(.bold)
                                 .padding(.horizontal, 12)
@@ -194,7 +194,7 @@ struct LyricsView: View {
                         } label: {
                             HStack(spacing: 4) {
                                 Image(systemName: isAutoScrollEnabled ? "arrow.down.circle.fill" : "arrow.down.circle")
-                                Text(langManager.autoScrollButton)
+                                Text(verbatim: langManager.autoScrollButton)
                             }
                             .font(.caption)
                             .fontWeight(.bold)
@@ -215,8 +215,10 @@ struct LyricsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(langManager.closeButton) {
+                    Button {
                         dismiss()
+                    } label: {
+                        Text(verbatim: langManager.closeButton)
                     }
                     .foregroundColor(.brandRed)
                 }
