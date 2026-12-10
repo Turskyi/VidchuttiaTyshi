@@ -6,7 +6,7 @@ Every AI Agent working on this repository MUST strictly follow these rules.
 
 ## HARD RULES — VIOLATION IS UNACCEPTABLE
 1. **Display Name vs Technical Slug**:
-   - Display Name: ONLY «Відчуття.Тиші» (Ukrainian default) / Sense.Of.Silence (English secondary). NEVER use "Sensilence" as a display name on home screen or App Store.
+   - Display Name: ONLY Відчуття.Тиші. NEVER use "Sensilence" as a display name on home screen or App Store.
    - Technical Slug: "Sensilence" is reserved exclusively for folders, repository name, Xcode project name, bundle identifier (`io.github.turskyi.Sensilence`), and path slugs.
 2. **Git & File Operations**:
    - Do NOT commit, push, delete files, or rename/move files without explicit confirmation from the user. Work in place and report diffs clearly.

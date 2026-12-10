@@ -189,19 +189,19 @@
         }
       }
     },
-    "Офіційні Альбоми" : {
+    "Альбоми" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Official Albums"
+            "value" : "Albums"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Офіційні Альбоми"
+            "value" : "Альбоми"
           }
         }
       }

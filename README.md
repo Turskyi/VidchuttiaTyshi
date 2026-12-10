@@ -9,7 +9,7 @@ Join the iOS beta on TestFlight: [https://testflight.apple.com/join/ATGE568k](ht
 ---
 
 ## Features
-- **Albums & Songs**: Browse all official albums by «Відчуття.Тиші» and single songs by Zigmund Afraid.
+- **Albums & Songs**: Browse all albums by «Відчуття.Тиші» and single songs by Zigmund Afraid.
 - **Full-Screen Lyrics**: Sing along with full-screen formatted Ukrainian and English lyrics.
 - **Home Screen Lyric Quote Widget**: Read a rotating lyric excerpt, tap to open and play its song, or shuffle to another quote.
 - **Karaoke Switch**: Toggle seamlessly between original track and instrumental track from the exact same timestamp without rewinding.
