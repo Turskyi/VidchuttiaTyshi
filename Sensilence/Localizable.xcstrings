@@ -1,40 +1,6 @@
 {
   "sourceLanguage" : "uk",
   "strings" : {
-    "Автопрокручування" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Auto-scrolling"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Автопрокручування"
-          }
-        }
-      }
-    },
-    "Відновити автопрокручування" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Resume auto-scrolling"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Відновити автопрокручування"
-          }
-        }
-      }
-    },
     "«Відчуття.Тиші»" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -84,7 +50,7 @@
     "%lld треків" : {
 
     },
-    "• КАРАОКЕ" : {
+    "• %@" : {
 
     },
     "A-" : {
@@ -106,6 +72,9 @@
 
     },
     "OK" : {
+
+    },
+    "Resume Auto-scrolling" : {
 
     },
     "Sense.Of.Silence" : {
@@ -137,8 +106,59 @@
         }
       }
     },
+    "Автопрокручування" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto-scrolling"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Автопрокручування"
+          }
+        }
+      }
+    },
+    "Альбоми" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Albums"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Альбоми"
+          }
+        }
+      }
+    },
     "Англомовний електронний/рок сайд-проєкт" : {
 
+    },
+    "Відновити автопрокручування" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resume auto-scrolling"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відновити автопрокручування"
+          }
+        }
+      }
     },
     "Відчуття.Тиші" : {
 
@@ -185,23 +205,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Оригінал"
-          }
-        }
-      }
-    },
-    "Альбоми" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Albums"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Альбоми"
           }
         }
       }

@@ -6,13 +6,14 @@ struct MainTabView: View {
     @State private var selectedTab: Int = 0
     @State private var showingFullPlayer: Bool = false
     @State private var playerService = AudioPlayerService.shared
+    @State private var langManager = LanguageManager.shared
 
     var body: some View {
         ZStack(alignment: .bottom) {
             TabView(selection: $selectedTab) {
                 AlbumsListView()
                     .tabItem {
-                        Label("Відчуття.Тиші", systemImage: "music.note.list")
+                        Label(langManager.tabSensilence, systemImage: "music.note.list")
                     }
                     .tag(0)
 

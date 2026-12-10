@@ -6,6 +6,7 @@ struct LyricsView: View {
 
     @AppStorage("lyricsFontSize") private var fontSize: Double = 18.0
     @State private var playerService = AudioPlayerService.shared
+    @State private var langManager = LanguageManager.shared
     @State private var isAutoScrollEnabled: Bool = true
 
     var body: some View {
@@ -45,7 +46,7 @@ struct LyricsView: View {
                         } label: {
                             HStack(spacing: 4) {
                                 Image(systemName: "mic.fill")
-                                Text(playerService.isKaraokeMode ? "Караоке" : "Оригінал")
+                                Text(playerService.isKaraokeMode ? langManager.karaokeButton : langManager.originalButton)
                             }
                             .font(.caption)
                             .fontWeight(.bold)
@@ -109,7 +110,7 @@ struct LyricsView: View {
                                 } label: {
                                     HStack(spacing: 6) {
                                         Image(systemName: "arrow.down.circle.fill")
-                                        Text("Відновити автопрокручування")
+                                        Text(langManager.currentLanguage == .uk ? "Відновити автопрокручування" : "Resume Auto-scrolling")
                                     }
                                     .font(.caption)
                                     .fontWeight(.bold)
@@ -143,7 +144,7 @@ struct LyricsView: View {
                             .cornerRadius(16)
                         }
 
-                        Text("Для цього треку немає тексту.")
+                        Text(langManager.noLyricsMessage)
                             .font(.subheadline)
                             .foregroundColor(.lightGreyText)
                         Spacer()
@@ -193,7 +194,7 @@ struct LyricsView: View {
                         } label: {
                             HStack(spacing: 4) {
                                 Image(systemName: isAutoScrollEnabled ? "arrow.down.circle.fill" : "arrow.down.circle")
-                                Text("Автопрокручування")
+                                Text(langManager.autoScrollButton)
                             }
                             .font(.caption)
                             .fontWeight(.bold)
@@ -210,11 +211,11 @@ struct LyricsView: View {
                 .background(Color.darkCardBackground)
             }
             .background(Color.black.ignoresSafeArea())
-            .navigationTitle("Текст пісні")
+            .navigationTitle(langManager.lyricsTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Закрити") {
+                    Button(langManager.closeButton) {
                         dismiss()
                     }
                     .foregroundColor(.brandRed)
@@ -223,4 +224,3 @@ struct LyricsView: View {
         }
     }
 }
-

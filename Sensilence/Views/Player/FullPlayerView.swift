@@ -3,6 +3,7 @@ import SwiftUI
 struct FullPlayerView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var playerService = AudioPlayerService.shared
+    @State private var langManager = LanguageManager.shared
     @State private var showingLyrics = false
 
     var body: some View {
@@ -75,7 +76,7 @@ struct FullPlayerView: View {
                                         playerService.toggleKaraoke()
                                     }
                                 } label: {
-                                    Text("Оригінал")
+                                    Text(langManager.originalButton)
                                         .font(.subheadline)
                                         .fontWeight(.semibold)
                                         .frame(maxWidth: .infinity)
@@ -91,7 +92,7 @@ struct FullPlayerView: View {
                                 } label: {
                                     HStack(spacing: 4) {
                                         Image(systemName: "mic.fill")
-                                        Text("Караоке")
+                                        Text(langManager.karaokeButton)
                                     }
                                     .font(.subheadline)
                                     .fontWeight(.semibold)
@@ -179,7 +180,7 @@ struct FullPlayerView: View {
                             } label: {
                                 HStack(spacing: 6) {
                                     Image(systemName: "text.quote")
-                                    Text("Song Lyrics")
+                                    Text(langManager.lyricsButton)
                                 }
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundColor(.white)

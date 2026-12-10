@@ -30,16 +30,16 @@ struct ErrorAlertModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .alert("Помилка", isPresented: $isPresented) {
-                Button("Підтримка") {
+            .alert(LanguageManager.shared.errorTitle, isPresented: $isPresented) {
+                Button(LanguageManager.shared.supportButton) {
                     UIApplication.shared.open(supportURL)
                 }
-                Button("Повідомити розробника") {
+                Button(LanguageManager.shared.reportDeveloperButton) {
                     UIApplication.shared.open(reportEmailURL)
                 }
                 Button("OK", role: .cancel) {}
             } message: {
-                Text(errorMessage ?? "Трапилась неочікувана помилка.")
+                Text(errorMessage ?? LanguageManager.shared.unexpectedError)
             }
     }
 }

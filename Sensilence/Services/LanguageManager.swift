@@ -214,6 +214,30 @@ final class LanguageManager: @unchecked Sendable {
         currentLanguage == .uk ? "Для цього треку немає тексту." : "No lyrics available for this track."
     }
 
+    var lyricsTitle: String {
+        currentLanguage == .uk ? "Текст пісні" : "Song Lyrics"
+    }
+
+    var autoScrollButton: String {
+        currentLanguage == .uk ? "Автопрокручування" : "Auto-scrolling"
+    }
+
+    var resumeAutoScrollButton: String {
+        currentLanguage == .uk ? "Відновити автопрокручування" : "Resume Auto-scrolling"
+    }
+
+    var errorTitle: String {
+        currentLanguage == .uk ? "Помилка" : "Error"
+    }
+
+    var reportDeveloperButton: String {
+        currentLanguage == .uk ? "Повідомити розробника" : "Report to Developer"
+    }
+
+    var unexpectedError: String {
+        currentLanguage == .uk ? "Трапилась неочікувана помилка." : "An unexpected error occurred."
+    }
+
     var zaSubtitle: String {
         if currentLanguage == .uk {
             return "Англомовний електронний/рок сайд-проєкт"

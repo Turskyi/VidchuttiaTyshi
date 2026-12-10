@@ -2,6 +2,7 @@ import SwiftUI
 
 struct MiniPlayerView: View {
     @State private var playerService = AudioPlayerService.shared
+    @State private var langManager = LanguageManager.shared
     let onTap: () -> Void
 
     var body: some View {
@@ -41,7 +42,7 @@ struct MiniPlayerView: View {
                             .foregroundColor(.lightGreyText)
 
                         if playerService.isKaraokeMode {
-                            Text("• КАРАОКЕ")
+                            Text("• \(langManager.karaokeBadge)")
                                 .font(.caption2)
                                 .fontWeight(.bold)
                                 .foregroundColor(.brandRed)
