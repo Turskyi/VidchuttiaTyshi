@@ -4,6 +4,8 @@ Fan app for the rock band «Відчуття.Тиші» / Sense.Of.Silence from 
 
 > **Positioning Notice**: This is a fan application for getting familiar with the music band and its side project, Zigmund Afraid. For the highest sound quality and to directly support the band, please listen on [Apple Music](https://music.apple.com) and [YouTube](https://www.youtube.com/@sensilence). Official website: [sensilence.vercel.app](https://sensilence.vercel.app).
 
+Join the iOS beta on TestFlight: [https://testflight.apple.com/join/ATGE568k](https://testflight.apple.com/join/ATGE568k)
+
 ---
 
 ## Features
@@ -73,7 +75,7 @@ The web server (`/Users/dmytro/development/web/nextjs/sensilence`) exposes the f
 - `GET /api/bands` — List music projects (`SENSE_OF_SILENCE` and `ZIGMUND_AFRAID`).
 - `GET /api/albums` — List all albums with cover URLs and song counts.
 - `GET /api/albums/[id]` — Retrieve album detail with nested track list.
-- `GET /api/songs` — Searchable catalog of all songs across bands.
+- `GET /api/songs` — Searchable catalogue of all songs across bands.
 - `GET /api/songs/[id]` — Single song details with lyrics and karaoke URLs.
 
 ### Running Backend Locally
