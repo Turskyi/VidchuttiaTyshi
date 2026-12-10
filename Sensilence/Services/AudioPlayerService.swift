@@ -40,12 +40,21 @@ final class AudioPlayerService: NSObject, @unchecked Sendable {
     }
 
     private func setupAudioSession() {
+        let session = AVAudioSession.sharedInstance()
         do {
-            let session = AVAudioSession.sharedInstance()
             try session.setCategory(.playback, mode: .default, options: [])
-            try session.setActive(true, options: [])
         } catch {
             handlePlaybackError("Unable to configure audio playback: \(error.localizedDescription)")
+        }
+
+        Task.detached(priority: .userInitiated) { [weak self] in
+            do {
+                try session.setActive(true, options: [])
+            } catch {
+                await MainActor.run {
+                    self?.handlePlaybackError("Unable to activate audio session: \(error.localizedDescription)")
+                }
+            }
         }
     }
 
