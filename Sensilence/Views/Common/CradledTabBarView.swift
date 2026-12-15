@@ -2,7 +2,7 @@ import SwiftUI
 
 struct CradledTabBarShape: Shape {
     var fabDiameter: CGFloat = 56
-    var fabMargin: CGFloat = 8
+    var fabMargin: CGFloat = 14
     var cornerRadius: CGFloat = 28
 
     func path(in rect: CGRect) -> Path {
@@ -14,30 +14,30 @@ struct CradledTabBarShape: Shape {
         // Start top-left corner
         path.move(to: CGPoint(x: cornerRadius, y: 0))
 
-        // Left top line to notch
-        path.addLine(to: CGPoint(x: centerX - r - 12, y: 0))
+        // Left top line to notch transition
+        path.addLine(to: CGPoint(x: centerX - r - 16, y: 0))
 
-        // Smooth curve down into notch
+        // Smooth cubic bezier curve into notch
         path.addCurve(
-            to: CGPoint(x: centerX - r, y: 6),
-            control1: CGPoint(x: centerX - r - 6, y: 0),
-            control2: CGPoint(x: centerX - r - 2, y: 4)
+            to: CGPoint(x: centerX - r, y: 10),
+            control1: CGPoint(x: centerX - r - 8, y: 0),
+            control2: CGPoint(x: centerX - r - 2, y: 6)
         )
 
         // Concave arc around FAB center
         path.addArc(
-            center: CGPoint(x: centerX, y: 0),
+            center: CGPoint(x: centerX, y: 4),
             radius: r,
-            startAngle: .degrees(180),
-            endAngle: .degrees(0),
+            startAngle: .degrees(170),
+            endAngle: .degrees(10),
             clockwise: false
         )
 
-        // Smooth curve up out of notch
+        // Smooth cubic bezier curve out of notch
         path.addCurve(
-            to: CGPoint(x: centerX + r + 12, y: 0),
-            control1: CGPoint(x: centerX + r + 2, y: 4),
-            control2: CGPoint(x: centerX + r + 6, y: 0)
+            to: CGPoint(x: centerX + r + 16, y: 0),
+            control1: CGPoint(x: centerX + r + 2, y: 6),
+            control2: CGPoint(x: centerX + r + 8, y: 0)
         )
 
         // Right top line to top-right corner
@@ -101,10 +101,10 @@ struct CradledTabBarView: View {
     var body: some View {
         ZStack(alignment: .top) {
             // Floating Pill Tab Bar Background Shape
-            CradledTabBarShape(fabDiameter: 56, fabMargin: 8, cornerRadius: 28)
+            CradledTabBarShape(fabDiameter: 56, fabMargin: 14, cornerRadius: 28)
                 .fill(Color(red: 0.12, green: 0.12, blue: 0.13))
                 .overlay(
-                    CradledTabBarShape(fabDiameter: 56, fabMargin: 8, cornerRadius: 28)
+                    CradledTabBarShape(fabDiameter: 56, fabMargin: 14, cornerRadius: 28)
                         .stroke(Color.white.opacity(0.15), lineWidth: 0.8)
                 )
                 .shadow(color: .black.opacity(0.6), radius: 12, x: 0, y: 6)
@@ -130,9 +130,9 @@ struct CradledTabBarView: View {
                 }
                 .buttonStyle(.plain)
 
-                // Center Gap for Cradled FAB Notch
+                // Center Gap for Detached Cradled FAB Notch
                 Spacer()
-                    .frame(width: 76)
+                    .frame(width: 88)
 
                 // Right Tab: Zigmund Afraid
                 Button {
@@ -155,7 +155,7 @@ struct CradledTabBarView: View {
             .padding(.top, 10)
             .padding(.horizontal, 16)
 
-            // Center Cradled FAB Button
+            // Center Detached Cradled FAB Button
             Button {
                 onFabTap()
             } label: {
@@ -177,7 +177,7 @@ struct CradledTabBarView: View {
                 }
             }
             .buttonStyle(.plain)
-            .offset(y: -24)
+            .offset(y: -28)
         }
         .frame(height: 64)
         .padding(.horizontal, 20)
