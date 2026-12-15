@@ -57,10 +57,14 @@ struct AlbumDetailView: View {
                     ForEach(sortedSongs) { song in
                         SongRowView(song: song, playlist: sortedSongs)
                     }
+
+                    // Empty spacer item at the bottom of the list so the last track can scroll completely above the cradled FAB
+                    Color.clear
+                        .frame(height: 120)
                 }
                 .padding(.horizontal, 16)
             }
-            .padding(.bottom, 90) // Leave space for mini player
+            .padding(.bottom, 60)
         }
         .background(Color.black.ignoresSafeArea())
         .navigationBarTitleDisplayMode(.inline)

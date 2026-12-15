@@ -77,10 +77,14 @@ struct ZigmundAfraidView: View {
                         ForEach(songs) { song in
                             SongRowView(song: song, playlist: songs)
                         }
+
+                        // Empty spacer item at the bottom so the last song scrolls completely above the cradled FAB
+                        Color.clear
+                            .frame(height: 120)
                     }
                     .padding(.horizontal, 16)
                 }
-                .padding(.bottom, 130) // Leave space for mini player & floating tab bar
+                .padding(.bottom, 60)
             }
             .background(Color.black.ignoresSafeArea())
             .navigationTitle("Zigmund Afraid")

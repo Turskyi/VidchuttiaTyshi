@@ -64,10 +64,14 @@ struct AlbumsListView: View {
                             }
                             .buttonStyle(.plain)
                         }
+
+                        // Empty spacer item at the bottom so the last item scrolls completely above the cradled FAB
+                        Color.clear
+                            .frame(height: 120)
                     }
                     .padding(.horizontal, 16)
                 }
-                .padding(.bottom, 130) // Leave space for mini player & floating tab bar
+                .padding(.bottom, 60)
             }
             .background(Color.black.ignoresSafeArea())
             .navigationBarTitleDisplayMode(.inline)
