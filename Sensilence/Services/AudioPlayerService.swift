@@ -92,6 +92,14 @@ final class AudioPlayerService: NSObject, @unchecked Sendable {
         NotificationCenter.default.addObserver(self, selector: #selector(playerItemDidReachEnd), name: AVPlayerItem.didPlayToEndTimeNotification, object: playerItem)
     }
 
+    func pause() {
+        if isPlaying {
+            player.pause()
+            isPlaying = false
+            updateNowPlayingInfo()
+        }
+    }
+
     func togglePlayPause() {
         if isPlaying {
             player.pause()

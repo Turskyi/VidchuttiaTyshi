@@ -39,7 +39,14 @@ final class APIClient {
                     let fetchSong = FetchDescriptor<SongModel>(predicate: #Predicate { $0.id == songId })
                     let existingSong = (try? modelContext.fetch(fetchSong))?.first
 
-                    if existingSong == nil && !seenTrackNumbers.contains(fbSong.trackNumber) && !seenTitles.contains(titleKey) {
+                    if let existingSong = existingSong {
+                        if existingSong.videoUrl == nil && fbSong.videoUrl != nil {
+                            existingSong.videoUrl = fbSong.videoUrl
+                        }
+                        if existingSong.youtubeVideoId == nil && fbSong.youtubeVideoId != nil {
+                            existingSong.youtubeVideoId = fbSong.youtubeVideoId
+                        }
+                    } else if !seenTrackNumbers.contains(fbSong.trackNumber) && !seenTitles.contains(titleKey) {
                         seenTrackNumbers.insert(fbSong.trackNumber)
                         seenTitles.insert(titleKey)
 
@@ -52,7 +59,9 @@ final class APIClient {
                             karaokeAudioUrl: fbSong.karaokeAudioUrl,
                             lyrics: fbSong.lyrics,
                             bandRaw: fbSong.band.rawValue,
-                            albumId: fbAlbum.id
+                            albumId: fbAlbum.id,
+                            videoUrl: fbSong.videoUrl,
+                            youtubeVideoId: fbSong.youtubeVideoId
                         )
                         songModel.album = albumModel
                         modelContext.insert(songModel)

@@ -125,6 +125,23 @@
     "Відчуття.Тиші" : {
 
     },
+    "Відео" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Videos"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відео"
+          }
+        }
+      }
+    },
     "Гурт заснували вокаліст Євген Довгий, барабанщик Дмитро Сандуленко та гітарист Семен Барабанов. У музиці гурту поєднуються інді-рокові балади й альтернативний рок із прогресивними експериментами; її ліричність контрастує з гучнішим, жорсткішим звучанням." : {
 
     },
@@ -167,6 +184,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Оригінал"
+          }
+        }
+      }
+    },
+    "Офіційні кліпи" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Official Videos"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Офіційні кліпи"
           }
         }
       }

@@ -13,6 +13,8 @@ struct FallbackData {
         let lyrics: String?
         let band: Band
         let albumSlug: String
+        var videoUrl: String? = nil
+        var youtubeVideoId: String? = nil
     }
 
     struct FallbackAlbum {
@@ -679,7 +681,9 @@ struct FallbackData {
                     Перетворились на сіре каміння
                     """,
                     band: .SENSE_OF_SILENCE,
-                    albumSlug: "vidchuttya-tyshi-lp"
+                    albumSlug: "vidchuttya-tyshi-lp",
+                    videoUrl: "https://www.youtube.com/watch?v=OFyjjMAcnEI",
+                    youtubeVideoId: "OFyjjMAcnEI"
                 ),
                 FallbackSong(
                     id: "song_lp_13",
@@ -963,7 +967,9 @@ struct FallbackData {
                     Залиш мені трохи мене...
                     """,
                     band: .SENSE_OF_SILENCE,
-                    albumSlug: "zombi"
+                    albumSlug: "zombi",
+                    videoUrl: "https://www.youtube.com/watch?v=lJ2hAnzpEao",
+                    youtubeVideoId: "lJ2hAnzpEao"
                 ),
                 FallbackSong(
                     id: "song_zombi_2",
@@ -1045,7 +1051,9 @@ struct FallbackData {
                     彼らが死んでるけど僕は生きてる
                     """,
                     band: .SENSE_OF_SILENCE,
-                    albumSlug: "zombi"
+                    albumSlug: "zombi",
+                    videoUrl: "https://www.youtube.com/watch?v=jxNKNaM9rsA",
+                    youtubeVideoId: "jxNKNaM9rsA"
                 ),
                 FallbackSong(
                     id: "song_zombi_4",
@@ -1257,7 +1265,9 @@ struct FallbackData {
                     as if it was always
                     """,
                     band: .ZIGMUND_AFRAID,
-                    albumSlug: "zigmund-afraid"
+                    albumSlug: "zigmund-afraid",
+                    videoUrl: "https://www.youtube.com/watch?v=qP3EHMQeFYM",
+                    youtubeVideoId: "qP3EHMQeFYM"
                 )
             ]
         )

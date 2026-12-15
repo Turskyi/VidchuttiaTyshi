@@ -248,4 +248,12 @@ final class LanguageManager: @unchecked Sendable {
             return "English-language electronic/rock side project"
         }
     }
+
+    var officialVideosTitle: String {
+        currentLanguage == .uk ? "Офіційні кліпи" : "Official Videos"
+    }
+
+    var videosTitle: String {
+        currentLanguage == .uk ? "Відео" : "Videos"
+    }
 }

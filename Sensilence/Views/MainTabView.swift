@@ -5,36 +5,49 @@ struct MainTabView: View {
     @Environment(\.modelContext) private var modelContext
     @State private var selectedTab: Int = 0
     @State private var showingFullPlayer: Bool = false
+    @State private var showingVideosSheet: Bool = false
     @State private var playerService = AudioPlayerService.shared
     @State private var langManager = LanguageManager.shared
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            TabView(selection: $selectedTab) {
-                AlbumsListView()
-                    .tabItem {
-                        Label(langManager.tabSensilence, systemImage: "music.note.list")
-                    }
-                    .tag(0)
-
-                ZigmundAfraidView()
-                    .tabItem {
-                        Label("Zigmund Afraid", systemImage: "guitars.fill")
-                    }
-                    .tag(1)
-            }
-            .tint(.brandRed)
-
-            // Pinned Mini Player
-            if playerService.currentSong != nil {
-                MiniPlayerView {
-                    showingFullPlayer = true
+            Group {
+                switch selectedTab {
+                case 0:
+                    AlbumsListView()
+                case 1:
+                    ZigmundAfraidView()
+                default:
+                    AlbumsListView()
                 }
-                .padding(.bottom, 50) // Above tab bar
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+            VStack(spacing: 0) {
+                // Pinned Mini Player (if a song is playing)
+                if playerService.currentSong != nil {
+                    MiniPlayerView {
+                        showingFullPlayer = true
+                    }
+                    .padding(.horizontal, 12)
+                    .padding(.bottom, 8)
+                }
+
+                // Custom Cradled Notch Tab Bar
+                CradledTabBarView(
+                    selectedTab: $selectedTab,
+                    onFabTap: {
+                        showingVideosSheet = true
+                    }
+                )
             }
         }
+        .ignoresSafeArea(.keyboard, edges: .bottom)
         .fullScreenCover(isPresented: $showingFullPlayer) {
             FullPlayerView()
+        }
+        .sheet(isPresented: $showingVideosSheet) {
+            VideosView()
         }
         .errorAlert(isPresented: $playerService.showErrorAlert, message: playerService.playbackError)
         .onOpenURL(perform: openWidgetSong)

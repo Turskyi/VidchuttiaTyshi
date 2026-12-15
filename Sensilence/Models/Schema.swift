@@ -98,6 +98,8 @@ final class SongModel: Identifiable, Codable {
     var lyrics: String?
     var bandRaw: String
     var albumId: String?
+    var videoUrl: String?
+    var youtubeVideoId: String?
 
     var album: AlbumModel?
 
@@ -119,7 +121,31 @@ final class SongModel: Identifiable, Codable {
         return !l.isEmpty
     }
 
-    init(id: String, title: String, trackNumber: Int, coverUrl: String? = nil, audioUrl: String? = nil, karaokeAudioUrl: String? = nil, lyrics: String? = nil, bandRaw: String, albumId: String? = nil) {
+    var hasVideo: Bool {
+        if let ytid = resolvedYoutubeVideoId, !ytid.isEmpty { return true }
+        return false
+    }
+
+    var resolvedYoutubeVideoId: String? {
+        if let ytid = youtubeVideoId, !ytid.isEmpty {
+            return ytid
+        }
+        if let v = VideoCatalog.video(forSongTitle: title, band: band) {
+            return v.youtubeVideoId
+        }
+        if let url = videoUrl {
+            if url.contains("v=") {
+                return url.components(separatedBy: "v=").last?.components(separatedBy: "&").first
+            } else if url.contains("youtu.be/") {
+                return url.components(separatedBy: "youtu.be/").last?.components(separatedBy: "?").first
+            } else if url.contains("embed/") {
+                return url.components(separatedBy: "embed/").last?.components(separatedBy: "?").first
+            }
+        }
+        return nil
+    }
+
+    init(id: String, title: String, trackNumber: Int, coverUrl: String? = nil, audioUrl: String? = nil, karaokeAudioUrl: String? = nil, lyrics: String? = nil, bandRaw: String, albumId: String? = nil, videoUrl: String? = nil, youtubeVideoId: String? = nil) {
         self.id = id
         self.title = title
         self.trackNumber = trackNumber
@@ -129,10 +155,12 @@ final class SongModel: Identifiable, Codable {
         self.lyrics = lyrics
         self.bandRaw = bandRaw
         self.albumId = albumId
+        self.videoUrl = videoUrl
+        self.youtubeVideoId = youtubeVideoId
     }
 
     enum CodingKeys: String, CodingKey {
-        case id, title, trackNumber, coverUrl, audioUrl, karaokeAudioUrl, lyrics, band, albumId, album
+        case id, title, trackNumber, coverUrl, audioUrl, karaokeAudioUrl, lyrics, band, albumId, album, videoUrl, youtubeVideoId
     }
 
     required init(from decoder: Decoder) throws {
@@ -147,6 +175,8 @@ final class SongModel: Identifiable, Codable {
         self.bandRaw = try container.decode(String.self, forKey: .band)
         self.albumId = try container.decodeIfPresent(String.self, forKey: .albumId)
         self.album = try container.decodeIfPresent(AlbumModel.self, forKey: .album)
+        self.videoUrl = try container.decodeIfPresent(String.self, forKey: .videoUrl)
+        self.youtubeVideoId = try container.decodeIfPresent(String.self, forKey: .youtubeVideoId)
     }
 
     func encode(to encoder: Encoder) throws {
@@ -160,5 +190,7 @@ final class SongModel: Identifiable, Codable {
         try container.encodeIfPresent(lyrics, forKey: .lyrics)
         try container.encode(bandRaw, forKey: .band)
         try container.encodeIfPresent(albumId, forKey: .albumId)
+        try container.encodeIfPresent(videoUrl, forKey: .videoUrl)
+        try container.encodeIfPresent(youtubeVideoId, forKey: .youtubeVideoId)
     }
 }

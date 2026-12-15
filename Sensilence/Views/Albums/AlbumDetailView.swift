@@ -73,79 +73,104 @@ struct SongRowView: View {
 
     @State private var playerService = AudioPlayerService.shared
     @State private var langManager = LanguageManager.shared
+    @State private var showingVideoSheet = false
 
     var isCurrentSong: Bool {
         playerService.currentSong?.id == song.id
     }
 
     var body: some View {
-        Button {
-            playerService.playSong(song, in: playlist)
-        } label: {
-            HStack(spacing: 14) {
-                Text("\(song.trackNumber)")
-                    .font(.subheadline)
-                    .fontWeight(.bold)
-                    .foregroundColor(isCurrentSong ? .brandRed : .lightGreyText)
-                    .frame(width: 24, alignment: .center)
+        HStack(spacing: 12) {
+            Button {
+                playerService.playSong(song, in: playlist)
+            } label: {
+                HStack(spacing: 12) {
+                    Text("\(song.trackNumber)")
+                        .font(.subheadline)
+                        .fontWeight(.bold)
+                        .foregroundColor(isCurrentSong ? .brandRed : .lightGreyText)
+                        .frame(width: 24, alignment: .center)
 
-                if let coverUrl = song.resolvedCoverUrl, let url = URL(string: coverUrl) {
-                    AsyncImage(url: url) { phase in
-                        switch phase {
-                        case .success(let image):
-                            image
-                                .resizable()
-                                .aspectRatio(contentMode: .fill)
-                        default:
-                            Color.darkCardBackground
+                    if let coverUrl = song.resolvedCoverUrl, let url = URL(string: coverUrl) {
+                        AsyncImage(url: url) { phase in
+                            switch phase {
+                            case .success(let image):
+                                image
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fill)
+                            default:
+                                Color.darkCardBackground
+                            }
+                        }
+                        .frame(width: 44, height: 44)
+                        .cornerRadius(6)
+                    }
+
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(verbatim: langManager.localizedSongTitle(song.title))
+                            .font(.body)
+                            .fontWeight(isCurrentSong ? .bold : .medium)
+                            .foregroundColor(isCurrentSong ? .brandRed : .white)
+                            .lineLimit(1)
+
+                        HStack(spacing: 6) {
+                            if song.hasKaraoke {
+                                Text(verbatim: langManager.karaokeBadge)
+                                    .font(.caption2)
+                                    .fontWeight(.bold)
+                                    .padding(.horizontal, 5)
+                                    .padding(.vertical, 2)
+                                    .background(Color.brandRed.opacity(0.8))
+                                    .foregroundColor(.white)
+                                    .cornerRadius(4)
+                            }
+
+                            if song.hasLyrics {
+                                Text(verbatim: langManager.lyricsBadge)
+                                    .font(.caption2)
+                                    .fontWeight(.semibold)
+                                    .padding(.horizontal, 5)
+                                    .padding(.vertical, 2)
+                                    .background(Color.white.opacity(0.15))
+                                    .foregroundColor(.white)
+                                    .cornerRadius(4)
+                            }
                         }
                     }
-                    .frame(width: 44, height: 44)
-                    .cornerRadius(6)
+
+                    Spacer()
                 }
+            }
+            .buttonStyle(.plain)
 
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(verbatim: langManager.localizedSongTitle(song.title))
-                        .font(.body)
-                        .fontWeight(isCurrentSong ? .bold : .medium)
-                        .foregroundColor(isCurrentSong ? .brandRed : .white)
-                        .lineLimit(1)
-
-                    HStack(spacing: 6) {
-                        if song.hasKaraoke {
-                            Text(verbatim: langManager.karaokeBadge)
-                                .font(.caption2)
-                                .fontWeight(.bold)
-                                .padding(.horizontal, 5)
-                                .padding(.vertical, 2)
-                                .background(Color.brandRed.opacity(0.8))
-                                .foregroundColor(.white)
-                                .cornerRadius(4)
-                        }
-
-                        if song.hasLyrics {
-                            Text(verbatim: langManager.lyricsBadge)
-                                .font(.caption2)
-                                .fontWeight(.semibold)
-                                .padding(.horizontal, 5)
-                                .padding(.vertical, 2)
-                                .background(Color.white.opacity(0.15))
-                                .foregroundColor(.white)
-                                .cornerRadius(4)
-                        }
-                    }
+            if song.hasVideo, let video = VideoCatalog.video(forSongTitle: song.title, band: song.band) {
+                Button {
+                    playerService.pause()
+                    showingVideoSheet = true
+                } label: {
+                    Image(systemName: "play.tv.fill")
+                        .font(.title3)
+                        .foregroundColor(.brandRed)
+                        .padding(4)
                 }
+                .buttonStyle(.plain)
+                .sheet(isPresented: $showingVideoSheet) {
+                    SingleVideoView(video: video)
+                }
+            }
 
-                Spacer()
-
+            Button {
+                playerService.playSong(song, in: playlist)
+            } label: {
                 Image(systemName: isCurrentSong && playerService.isPlaying ? "pause.circle.fill" : "play.circle.fill")
                     .font(.title2)
                     .foregroundColor(isCurrentSong ? .brandRed : .white.opacity(0.8))
             }
-            .padding(.vertical, 8)
-            .padding(.horizontal, 12)
-            .background(isCurrentSong ? Color.brandRed.opacity(0.12) : Color.darkCardBackground)
-            .cornerRadius(10)
+            .buttonStyle(.plain)
         }
+        .padding(.vertical, 8)
+        .padding(.horizontal, 12)
+        .background(isCurrentSong ? Color.brandRed.opacity(0.12) : Color.darkCardBackground)
+        .cornerRadius(10)
     }
 }
