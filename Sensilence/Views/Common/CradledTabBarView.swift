@@ -3,6 +3,7 @@ import SwiftUI
 struct CradledTabBarShape: Shape {
     var fabDiameter: CGFloat = 56
     var fabMargin: CGFloat = 8
+    var cornerRadius: CGFloat = 28
 
     func path(in rect: CGRect) -> Path {
         let r = (fabDiameter / 2) + fabMargin
@@ -10,8 +11,8 @@ struct CradledTabBarShape: Shape {
 
         var path = Path()
 
-        // Start top-left
-        path.move(to: CGPoint(x: 0, y: 0))
+        // Start top-left corner
+        path.move(to: CGPoint(x: cornerRadius, y: 0))
 
         // Left top line to notch
         path.addLine(to: CGPoint(x: centerX - r - 12, y: 0))
@@ -39,17 +40,53 @@ struct CradledTabBarShape: Shape {
             control2: CGPoint(x: centerX + r + 6, y: 0)
         )
 
-        // Right top line
-        path.addLine(to: CGPoint(x: rect.width, y: 0))
+        // Right top line to top-right corner
+        path.addLine(to: CGPoint(x: rect.width - cornerRadius, y: 0))
 
-        // Bottom right
-        path.addLine(to: CGPoint(x: rect.width, y: rect.height))
+        // Top-right corner arc
+        path.addArc(
+            center: CGPoint(x: rect.width - cornerRadius, y: cornerRadius),
+            radius: cornerRadius,
+            startAngle: .degrees(270),
+            endAngle: .degrees(360),
+            clockwise: false
+        )
 
-        // Bottom left
-        path.addLine(to: CGPoint(x: 0, y: rect.height))
+        // Right side line down to bottom-right corner
+        path.addLine(to: CGPoint(x: rect.width, y: rect.height - cornerRadius))
 
-        // Close path
-        path.closeSubpath()
+        // Bottom-right corner arc
+        path.addArc(
+            center: CGPoint(x: rect.width - cornerRadius, y: rect.height - cornerRadius),
+            radius: cornerRadius,
+            startAngle: .degrees(0),
+            endAngle: .degrees(90),
+            clockwise: false
+        )
+
+        // Bottom line to bottom-left corner
+        path.addLine(to: CGPoint(x: cornerRadius, y: rect.height))
+
+        // Bottom-left corner arc
+        path.addArc(
+            center: CGPoint(x: cornerRadius, y: rect.height - cornerRadius),
+            radius: cornerRadius,
+            startAngle: .degrees(90),
+            endAngle: .degrees(180),
+            clockwise: false
+        )
+
+        // Left side line up to top-left corner
+        path.addLine(to: CGPoint(x: 0, y: cornerRadius))
+
+        // Top-left corner arc
+        path.addArc(
+            center: CGPoint(x: cornerRadius, y: cornerRadius),
+            radius: cornerRadius,
+            startAngle: .degrees(180),
+            endAngle: .degrees(270),
+            clockwise: false
+        )
 
         return path
     }
@@ -63,15 +100,15 @@ struct CradledTabBarView: View {
 
     var body: some View {
         ZStack(alignment: .top) {
-            // Tab Bar Background Shape
-            CradledTabBarShape(fabDiameter: 56, fabMargin: 8)
-                .fill(Color(red: 0.11, green: 0.11, blue: 0.12))
+            // Floating Pill Tab Bar Background Shape
+            CradledTabBarShape(fabDiameter: 56, fabMargin: 8, cornerRadius: 28)
+                .fill(Color(red: 0.12, green: 0.12, blue: 0.13))
                 .overlay(
-                    CradledTabBarShape(fabDiameter: 56, fabMargin: 8)
-                        .stroke(Color.white.opacity(0.12), lineWidth: 0.5)
+                    CradledTabBarShape(fabDiameter: 56, fabMargin: 8, cornerRadius: 28)
+                        .stroke(Color.white.opacity(0.15), lineWidth: 0.8)
                 )
-                .shadow(color: .black.opacity(0.5), radius: 10, x: 0, y: -4)
-                .frame(height: 65)
+                .shadow(color: .black.opacity(0.6), radius: 12, x: 0, y: 6)
+                .frame(height: 64)
 
             // Tab Item Buttons (Left & Right)
             HStack(spacing: 0) {
@@ -95,7 +132,7 @@ struct CradledTabBarView: View {
 
                 // Center Gap for Cradled FAB Notch
                 Spacer()
-                    .frame(width: 80)
+                    .frame(width: 76)
 
                 // Right Tab: Zigmund Afraid
                 Button {
@@ -132,7 +169,7 @@ struct CradledTabBarView: View {
                             )
                         )
                         .frame(width: 56, height: 56)
-                        .shadow(color: .brandRed.opacity(0.45), radius: 8, x: 0, y: 4)
+                        .shadow(color: .brandRed.opacity(0.5), radius: 8, x: 0, y: 4)
 
                     Image(systemName: "play.tv.fill")
                         .font(.system(size: 22, weight: .semibold))
@@ -142,6 +179,8 @@ struct CradledTabBarView: View {
             .buttonStyle(.plain)
             .offset(y: -24)
         }
-        .frame(height: 65)
+        .frame(height: 64)
+        .padding(.horizontal, 20)
+        .padding(.bottom, 20)
     }
 }

@@ -67,7 +67,7 @@ struct AlbumsListView: View {
                     }
                     .padding(.horizontal, 16)
                 }
-                .padding(.bottom, 90) // Leave space for mini player
+                .padding(.bottom, 130) // Leave space for mini player & floating tab bar
             }
             .background(Color.black.ignoresSafeArea())
             .navigationBarTitleDisplayMode(.inline)
