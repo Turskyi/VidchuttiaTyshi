@@ -16,10 +16,12 @@ struct AboutView: View {
                     SupportContactView()
                 }
                 .padding(20)
+                .frame(maxWidth: 720)
+                .frame(maxWidth: .infinity)
             }
             .background(Color.black.ignoresSafeArea())
             .navigationTitle(langManager.aboutBandTitle)
-            .navigationBarTitleDisplayMode(.inline)
+            .conditionalNavigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button {
@@ -405,7 +407,7 @@ private struct BandPhotosView: View {
                 }
             }
         }
-        .fullScreenCover(item: Binding(
+        .conditionalFullScreenCover(item: Binding(
             get: {
                 if let index = selectedPhotoIndex, index < photos.count {
                     return PhotoDetailItem(index: index)
@@ -492,7 +494,7 @@ private struct PhotoLightboxView: View {
                         .tag(index)
                     }
                 }
-                .tabViewStyle(.page(indexDisplayMode: .always))
+                .conditionalPageTabViewStyle()
             }
         }
     }

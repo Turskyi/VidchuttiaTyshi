@@ -84,6 +84,8 @@ struct ZigmundAfraidView: View {
                     }
                     .padding(.horizontal, 16)
                 }
+                .frame(maxWidth: 720)
+                .frame(maxWidth: .infinity)
                 .padding(.bottom, 60)
             }
             .background(Color.black.ignoresSafeArea())

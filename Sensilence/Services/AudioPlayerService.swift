@@ -3,6 +3,14 @@ import AVFoundation
 import MediaPlayer
 import SwiftUI
 
+#if os(iOS) || os(tvOS) || os(visionOS)
+import UIKit
+typealias PlatformImage = UIImage
+#elseif canImport(AppKit)
+import AppKit
+typealias PlatformImage = NSImage
+#endif
+
 enum RepeatMode: String, CaseIterable {
     case off
     case all
@@ -40,6 +48,7 @@ final class AudioPlayerService: NSObject, @unchecked Sendable {
     }
 
     private func setupAudioSession() {
+        #if os(iOS) || os(tvOS) || os(visionOS)
         let session = AVAudioSession.sharedInstance()
         do {
             try session.setCategory(.playback, mode: .default, options: [])
@@ -56,6 +65,7 @@ final class AudioPlayerService: NSObject, @unchecked Sendable {
                 }
             }
         }
+        #endif
     }
 
     func playSong(_ song: SongModel, in playlist: [SongModel] = []) {
@@ -240,9 +250,10 @@ final class AudioPlayerService: NSObject, @unchecked Sendable {
         MPNowPlayingInfoCenter.default().nowPlayingInfo = nowPlayingInfo
 
         if let coverUrlStr = song.resolvedCoverUrl, let url = URL(string: coverUrlStr) {
-            Task.detached(priority: .background) {
-                guard let data = try? Data(contentsOf: url),
-                      let image = UIImage(data: data) else { return }
+            Task.detached(priority: .background) { [weak self] in
+                guard let self = self,
+                      let data = try? Data(contentsOf: url),
+                      let image = PlatformImage(data: data) else { return }
 
                 let artwork = MPMediaItemArtwork(boundsSize: image.size) { _ in image }
 
@@ -258,15 +269,18 @@ final class AudioPlayerService: NSObject, @unchecked Sendable {
     }
 
     private func setupInterruptionObserver() {
+        #if os(iOS) || os(tvOS) || os(visionOS)
         NotificationCenter.default.addObserver(
             self,
             selector: #selector(handleInterruption),
             name: AVAudioSession.interruptionNotification,
             object: nil
         )
+        #endif
     }
 
     @objc private func handleInterruption(notification: Notification) {
+        #if os(iOS) || os(tvOS) || os(visionOS)
         guard let userInfo = notification.userInfo,
               let typeValue = userInfo[AVAudioSessionInterruptionTypeKey] as? UInt,
               let type = AVAudioSession.InterruptionType(rawValue: typeValue) else {
@@ -285,6 +299,7 @@ final class AudioPlayerService: NSObject, @unchecked Sendable {
                 }
             }
         }
+        #endif
     }
 
     func handlePlaybackError(_ message: String) {

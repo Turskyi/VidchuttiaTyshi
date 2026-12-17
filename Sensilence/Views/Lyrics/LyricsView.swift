@@ -77,6 +77,8 @@ struct LyricsView: View {
                                         .id("topLyrics")
                                 }
                                 .padding(24)
+                                .frame(maxWidth: 720)
+                                .frame(maxWidth: .infinity)
                             }
                             .simultaneousGesture(
                                 DragGesture(minimumDistance: 5)
@@ -212,7 +214,7 @@ struct LyricsView: View {
             }
             .background(Color.black.ignoresSafeArea())
             .navigationTitle(langManager.lyricsTitle)
-            .navigationBarTitleDisplayMode(.inline)
+            .conditionalNavigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button {

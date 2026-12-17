@@ -47,25 +47,26 @@ struct VideosView: View {
                     }
                 }
                 .padding(.vertical, 16)
+                .frame(maxWidth: 720)
+                .frame(maxWidth: .infinity)
                 .padding(.bottom, 60)
             }
             .background(Color.black.ignoresSafeArea())
-            .navigationBarTitleDisplayMode(.inline)
+            .conditionalNavigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button {
+                        dismiss()
+                    } label: {
+                        Text(verbatim: langManager.closeButton)
+                    }
+                    .foregroundColor(.brandRed)
+                }
                 ToolbarItem(placement: .principal) {
                     Text(verbatim: langManager.officialVideosTitle)
                         .font(.headline)
                         .fontWeight(.bold)
                         .foregroundColor(.white)
-                }
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button {
-                        dismiss()
-                    } label: {
-                        Image(systemName: "xmark.circle.fill")
-                            .font(.title3)
-                            .foregroundColor(.white.opacity(0.8))
-                    }
                 }
             }
             .onAppear {

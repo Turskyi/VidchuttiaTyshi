@@ -71,10 +71,12 @@ struct AlbumsListView: View {
                     }
                     .padding(.horizontal, 16)
                 }
+                .frame(maxWidth: 720)
+                .frame(maxWidth: .infinity)
                 .padding(.bottom, 60)
             }
             .background(Color.black.ignoresSafeArea())
-            .navigationBarTitleDisplayMode(.inline)
+            .conditionalNavigationBarTitleDisplayMode(.inline)
             .toolbar {
                 // Principal Title: Strictly «Відчуття.Тиші» when UA, «Відчуття.Тиші» (Sense.Of.Silence) when EN
                 ToolbarItem(placement: .principal) {

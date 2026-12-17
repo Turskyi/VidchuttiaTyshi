@@ -1,26 +1,42 @@
 import SwiftUI
+#if os(iOS) || os(tvOS) || os(visionOS)
 import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
 
 struct ErrorAlertModifier: ViewModifier {
     @Binding var isPresented: Bool
     let errorMessage: String?
+
+    @Environment(\.openURL) private var openURL
 
     private var supportURL: URL {
         URL(string: "https://turskyi.com/#/support")!
     }
 
     private var reportEmailURL: URL {
-        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.2.9"
-        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "29"
-        let systemVersion = UIDevice.current.systemVersion
-        let model = UIDevice.current.model
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.3.0"
+        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "30"
+        let systemVersion: String
+        let model: String
+
+        #if os(iOS) || os(tvOS) || os(visionOS)
+        systemVersion = "iOS \(UIDevice.current.systemVersion)"
+        model = UIDevice.current.model
+        #else
+        let osVersion = ProcessInfo.processInfo.operatingSystemVersion
+        systemVersion = "macOS \(osVersion.majorVersion).\(osVersion.minorVersion).\(osVersion.patchVersion)"
+        model = "Mac"
+        #endif
+
         let songTitle = AudioPlayerService.shared.currentSong?.title ?? "None"
         let errorDetails = errorMessage ?? "Unknown error"
 
-        let subject = "Sensilence iOS Error Report".addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
+        let subject = "Sensilence Error Report".addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
         let bodyText = """
         App Version: \(version) (\(build))
-        Device: \(model) (iOS \(systemVersion))
+        Device: \(model) (\(systemVersion))
         Current Song: \(songTitle)
         Error Details: \(errorDetails)
         """
@@ -32,12 +48,12 @@ struct ErrorAlertModifier: ViewModifier {
         content
             .alert(Text(verbatim: LanguageManager.shared.errorTitle), isPresented: $isPresented) {
                 Button {
-                    UIApplication.shared.open(supportURL)
+                    openURL(supportURL)
                 } label: {
                     Text(verbatim: LanguageManager.shared.supportButton)
                 }
                 Button {
-                    UIApplication.shared.open(reportEmailURL)
+                    openURL(reportEmailURL)
                 } label: {
                     Text(verbatim: LanguageManager.shared.reportDeveloperButton)
                 }

@@ -43,7 +43,7 @@ struct MainTabView: View {
             }
         }
         .ignoresSafeArea(.keyboard, edges: .bottom)
-        .fullScreenCover(isPresented: $showingFullPlayer) {
+        .conditionalFullScreenCover(isPresented: $showingFullPlayer) {
             FullPlayerView()
         }
         .sheet(isPresented: $showingVideosSheet) {
