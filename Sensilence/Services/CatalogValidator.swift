@@ -20,9 +20,9 @@ struct CatalogValidator {
 
         let allSongs = FallbackData.albums.flatMap { $0.songs }
         let songsWithKaraoke = allSongs.filter { $0.karaokeAudioUrl != nil }
-        logs.append("Songs with karaoke: \(songsWithKaraoke.count) (Expected: 23)")
-        guard songsWithKaraoke.count == 23 else {
-            return (false, "Karaoke count mismatch: got \(songsWithKaraoke.count), expected 23")
+        logs.append("Songs with karaoke: \(songsWithKaraoke.count) (Expected: 24)")
+        guard songsWithKaraoke.count == 24 else {
+            return (false, "Karaoke count mismatch: got \(songsWithKaraoke.count), expected 24")
         }
 
         let songsWithLyrics = allSongs.filter { $0.lyrics != nil && !$0.lyrics!.isEmpty }

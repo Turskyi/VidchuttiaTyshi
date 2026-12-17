@@ -798,7 +798,7 @@ struct FallbackData {
                     trackNumber: 3,
                     coverUrl: "https://dl.dropboxusercontent.com/s/z8teg5p90400o8b/pic_crime_cover.jpg?dl=1",
                     audioUrl: "https://dl.dropboxusercontent.com/s/lnd6w3j6ii3hbe5/vdchuttya_tish_zomb.mp3?dl=1",
-                    karaokeAudioUrl: nil,
+                    karaokeAudioUrl: "https://dl.dropboxusercontent.com/s/pn3bdn4erq4u1xs/vidchuttia_tyshi_zombi_instrumental.mp3?dl=1",
                     lyrics: """
                     Привіт, мій страх,
                     В мені ти знов
