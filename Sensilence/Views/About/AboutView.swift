@@ -161,7 +161,7 @@ private struct OfficialLinksView: View {
                 LinkButton(title: "Instagram", urlString: "https://www.instagram.com/sensilence/", icon: "camera")
                 LinkButton(title: "Facebook", urlString: "https://www.facebook.com/sensilence", icon: "hand.thumbsup")
                 LinkButton(title: "YouTube", urlString: "https://www.youtube.com/@sensilence", icon: "play.rectangle")
-                LinkButton(title: langManager.wikipediaLabel, urlString: "https://uk.wikipedia.org/wiki/%D0%92%D1%96%D0%B4%D1%87%D1%83%D1%82%D1%82%D1%8F.%D0%A2%D0%B8%D1%88%D1%96", icon: "book")
+                LinkButton(title: langManager.wikipediaLabel, urlString: langManager.wikipediaUrl, icon: "book")
             }
         }
     }

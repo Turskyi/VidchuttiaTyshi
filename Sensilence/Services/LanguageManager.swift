@@ -177,6 +177,12 @@ final class LanguageManager: @unchecked Sendable {
         currentLanguage == .uk ? "Вікіпедія" : "Wikipedia"
     }
 
+    var wikipediaUrl: String {
+        currentLanguage == .uk
+            ? "https://uk.wikipedia.org/wiki/%D0%92%D1%96%D0%B4%D1%87%D1%83%D1%82%D1%82%D1%8F.%D0%A2%D0%B8%D1%88%D1%96"
+            : "https://en.wikipedia.org/wiki/User:Turskyi/Vidchuttia.Tyshi"
+    }
+
     var supportHeader: String {
         currentLanguage == .uk ? "Підтримка та Контакти" : "Support & Contacts"
     }
