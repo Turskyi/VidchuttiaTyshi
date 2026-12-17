@@ -2,7 +2,7 @@
 
 Fan app for the rock band «Відчуття.Тиші» / Sense.Of.Silence from Zaporizhzhia, Ukraine.
 
-> **Positioning Notice**: This is a fan application for getting familiar with the music band and its side project, Zigmund Afraid. For the highest sound quality and to directly support the band, please listen on [Apple Music](https://music.apple.com) and [YouTube](https://www.youtube.com/@sensilence). Official website: [sensilence.vercel.app](https://sensilence.vercel.app).
+> **Positioning Notice**: This is a fan application for getting familiar with the music band and its side project, Zigmund Afraid. For the highest sound quality and to directly support the band, please listen on [Apple Music](https://music.apple.com) and [YouTube](https://www.youtube.com/@sensilence). Official website: [sensilence.turskyi.com](https://sensilence.turskyi.com).
 
 Join the iOS beta on TestFlight: [https://testflight.apple.com/join/ATGE568k](https://testflight.apple.com/join/ATGE568k)
 
@@ -24,7 +24,7 @@ Join the iOS beta on TestFlight: [https://testflight.apple.com/join/ATGE568k](ht
 - **Data Persistence & Cache**: SwiftData
 - **Audio Engine**: `AVPlayer` + `AVAudioSession` + `MPNowPlayingInfoCenter`
 - **Architecture**: MVVM with Swift Concurrency (`async/await`, `@Observable`)
-- **Backend API**: Next.js 16 REST endpoints at `https://sensilence.vercel.app` (local path: `/Users/dmytro/development/web/nextjs/sensilence`)
+- **Backend API**: Next.js 16 REST endpoints at `https://sensilence.turskyi.com` (local path: `/Users/dmytro/development/web/nextjs/sensilence`)
 
 ---
 

@@ -156,7 +156,7 @@ def generate_banner(lang="EN"):
 
     # Language Strings
     if lang == "UK":
-        badge_text = "ОФІЦІЙНИЙ ДОДАТОК ГУРТУ"
+        badge_text = "ДОДАТОК ГУРТУ"
         title_text = "Відчуття.Тиші"
         tagline_text = "Альтернативний рок та інтерактивна лірика"
         chips = ["5 Альбомів", "29 Пісень", "Синхронізовані Тексти", "Режим Караоке"]

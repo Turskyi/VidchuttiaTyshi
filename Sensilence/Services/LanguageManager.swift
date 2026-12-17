@@ -170,7 +170,7 @@ final class LanguageManager: @unchecked Sendable {
     }
 
     var websiteLabel: String {
-        currentLanguage == .uk ? "Вебсайт (sensilence.vercel.app)" : "Website (sensilence.vercel.app)"
+        currentLanguage == .uk ? "Вебсайт (sensilence.turskyi.com)" : "Website (sensilence.turskyi.com)"
     }
 
     var wikipediaLabel: String {
@@ -250,7 +250,7 @@ final class LanguageManager: @unchecked Sendable {
     }
 
     var officialVideosTitle: String {
-        currentLanguage == .uk ? "Офіційні кліпи" : "Official Videos"
+        currentLanguage == .uk ? "Кліпи" : "Videos"
     }
 
     var videosTitle: String {

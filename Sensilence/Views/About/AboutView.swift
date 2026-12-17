@@ -157,7 +157,7 @@ private struct OfficialLinksView: View {
                 .foregroundColor(.white)
 
             VStack(spacing: 10) {
-                LinkButton(title: langManager.websiteLabel, urlString: "https://sensilence.vercel.app", icon: "globe")
+                LinkButton(title: langManager.websiteLabel, urlString: "https://sensilence.turskyi.com", icon: "globe")
                 LinkButton(title: "Instagram", urlString: "https://www.instagram.com/sensilence/", icon: "camera")
                 LinkButton(title: "Facebook", urlString: "https://www.facebook.com/sensilence", icon: "hand.thumbsup")
                 LinkButton(title: "YouTube", urlString: "https://www.youtube.com/@sensilence", icon: "play.rectangle")
@@ -261,77 +261,77 @@ struct BandPhoto: Identifiable, Hashable {
     static let allPhotos: [BandPhoto] = [
         BandPhoto(
             id: "vt",
-            url: "https://sensilence.vercel.app/images/band/vt.jpg",
+            url: "https://sensilence.turskyi.com/images/band/vt.jpg",
             captionUk: "Фото гурту",
             captionEn: "Band photo",
             alt: "Відчуття.Тиші — vt"
         ),
         BandPhoto(
             id: "hero-singer-bw",
-            url: "https://sensilence.vercel.app/images/band/hero-singer-bw.jpg",
+            url: "https://sensilence.turskyi.com/images/band/hero-singer-bw.jpg",
             captionUk: "Соліст біля мікрофону",
             captionEn: "Singer at the microphone",
             alt: "Відчуття.Тиші — Hero singer black and white"
         ),
         BandPhoto(
             id: "keys-hands-bw",
-            url: "https://sensilence.vercel.app/images/band/keys-hands-bw.jpg",
+            url: "https://sensilence.turskyi.com/images/band/keys-hands-bw.jpg",
             captionUk: "Гра на клавішних у чорно-білих тонах",
             captionEn: "Playing keyboards in black and white",
             alt: "Відчуття.Тиші — Keys hands black and white"
         ),
         BandPhoto(
             id: "band-live-outside",
-            url: "https://sensilence.vercel.app/images/band/band-live-outside.jpg",
+            url: "https://sensilence.turskyi.com/images/band/band-live-outside.jpg",
             captionUk: "Виступ під відкритим небом",
             captionEn: "Outdoor live performance",
             alt: "Відчуття.Тиші — Band live outside"
         ),
         BandPhoto(
             id: "band-studio-dark",
-            url: "https://sensilence.vercel.app/images/band/band-studio-dark.jpg",
+            url: "https://sensilence.turskyi.com/images/band/band-studio-dark.jpg",
             captionUk: "Студійна фотосесія",
             captionEn: "Dark studio photoshoot",
             alt: "Відчуття.Тиші — Band in dark studio"
         ),
         BandPhoto(
             id: "band-walking-forest",
-            url: "https://sensilence.vercel.app/images/band/band-walking-forest.jpg",
+            url: "https://sensilence.turskyi.com/images/band/band-walking-forest.jpg",
             captionUk: "Прогулянка у лісі",
             captionEn: "Walking in the forest",
             alt: "Відчуття.Тиші — Band walking in forest"
         ),
         BandPhoto(
             id: "dima-vt",
-            url: "https://sensilence.vercel.app/images/band/dima-vt.jpg",
+            url: "https://sensilence.turskyi.com/images/band/dima-vt.jpg",
             captionUk: "Дмитро Турський (клавішні)",
             captionEn: "Dmytro Turskyi (keyboards)",
             alt: "Відчуття.Тиші — Dima vt"
         ),
         BandPhoto(
             id: "live",
-            url: "https://sensilence.vercel.app/images/band/live.jpg",
+            url: "https://sensilence.turskyi.com/images/band/live.jpg",
             captionUk: "Концертний виступ",
             captionEn: "Live concert performance",
             alt: "Відчуття.Тиші — Live performance"
         ),
         BandPhoto(
             id: "live-keys-blue",
-            url: "https://sensilence.vercel.app/images/band/live-keys-blue.jpg",
+            url: "https://sensilence.turskyi.com/images/band/live-keys-blue.jpg",
             captionUk: "Клавішні наживо у синьому світлі",
             captionEn: "Live keyboards under blue lights",
             alt: "Відчуття.Тиші — Live keys blue lighting"
         ),
         BandPhoto(
             id: "shooting",
-            url: "https://sensilence.vercel.app/images/band/shooting.jpg",
+            url: "https://sensilence.turskyi.com/images/band/shooting.jpg",
             captionUk: "Зйомки кліпу та фотосесія",
             captionEn: "Music video shoot & photoshoot",
             alt: "Відчуття.Тиші — Photoshoot"
         ),
         BandPhoto(
             id: "band-lineup-outside",
-            url: "https://sensilence.vercel.app/images/band/band-lineup-outside.jpg",
+            url: "https://sensilence.turskyi.com/images/band/band-lineup-outside.jpg",
             captionUk: "Склад гурту на природі",
             captionEn: "Band lineup outdoors",
             alt: "Відчуття.Тиші — Band lineup outside"

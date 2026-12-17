@@ -191,19 +191,19 @@
         }
       }
     },
-    "Офіційні кліпи" : {
+    "Кліпи" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Official Videos"
+            "value" : "Videos"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Офіційні кліпи"
+            "value" : "Кліпи"
           }
         }
       }
