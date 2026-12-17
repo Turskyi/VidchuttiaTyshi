@@ -149,7 +149,7 @@ struct SongRowView: View {
             }
             .buttonStyle(.plain)
 
-            if song.hasVideo, let video = VideoCatalog.video(forSongTitle: song.title, band: song.band) {
+            if song.hasVideo, let video = VideoCatalog.video(forSong: song) {
                 Button {
                     playerService.pause()
                     showingVideoSheet = true

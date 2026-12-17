@@ -5,6 +5,7 @@ struct FullPlayerView: View {
     @State private var playerService = AudioPlayerService.shared
     @State private var langManager = LanguageManager.shared
     @State private var showingLyrics = false
+    @State private var showingVideoSheet = false
 
     var body: some View {
         ZStack {
@@ -174,21 +175,43 @@ struct FullPlayerView: View {
                         }
                         .padding(.top, 8)
 
-                        // Lyrics Button
-                        if song.hasLyrics {
-                            Button {
-                                showingLyrics = true
-                            } label: {
-                                HStack(spacing: 6) {
-                                    Image(systemName: "text.quote")
-                                    Text(verbatim: langManager.lyricsButton)
+                        // Action Buttons (Lyrics & Video)
+                        if song.hasLyrics || song.hasVideo {
+                            HStack(spacing: 12) {
+                                if song.hasLyrics {
+                                    Button {
+                                        showingLyrics = true
+                                    } label: {
+                                        HStack(spacing: 6) {
+                                            Image(systemName: "text.quote")
+                                            Text(verbatim: langManager.lyricsButton)
+                                        }
+                                        .font(.subheadline.weight(.semibold))
+                                        .foregroundColor(.white)
+                                        .padding(.horizontal, 16)
+                                        .padding(.vertical, 10)
+                                        .background(Color.white.opacity(0.15))
+                                        .cornerRadius(20)
+                                    }
                                 }
-                                .font(.subheadline.weight(.semibold))
-                                .foregroundColor(.white)
-                                .padding(.horizontal, 20)
-                                .padding(.vertical, 10)
-                                .background(Color.white.opacity(0.15))
-                                .cornerRadius(20)
+
+                                if song.hasVideo, let video = VideoCatalog.video(forSong: song) {
+                                    Button {
+                                        playerService.pause()
+                                        showingVideoSheet = true
+                                    } label: {
+                                        HStack(spacing: 6) {
+                                            Image(systemName: "play.tv.fill")
+                                            Text(verbatim: langManager.currentLanguage == .uk ? "Відео" : "Video")
+                                        }
+                                        .font(.subheadline.weight(.semibold))
+                                        .foregroundColor(.white)
+                                        .padding(.horizontal, 16)
+                                        .padding(.vertical, 10)
+                                        .background(Color.brandRed)
+                                        .cornerRadius(20)
+                                    }
+                                }
                             }
                             .padding(.top, 10)
                         }
@@ -201,6 +224,11 @@ struct FullPlayerView: View {
         .sheet(isPresented: $showingLyrics) {
             if let song = playerService.currentSong {
                 LyricsView(song: song)
+            }
+        }
+        .sheet(isPresented: $showingVideoSheet) {
+            if let song = playerService.currentSong, let video = VideoCatalog.video(forSong: song) {
+                SingleVideoView(video: video)
             }
         }
     }

@@ -34,10 +34,20 @@ struct VideoCatalog {
     static func video(forSongTitle title: String, band: Band) -> Video? {
         if band == .SENSE_OF_SILENCE {
             if title == "Навесні" { return allVideos[0] }
-            if title == "Зомбі" { return allVideos[1] }
+            if title == "Зомбі" || title == "Зомбі (album version)" { return allVideos[1] }
             if title == "ゾンビ" { return allVideos[2] }
         } else if band == .ZIGMUND_AFRAID {
             if title.hasPrefix("Pleasure was mine") { return allVideos[3] }
+        }
+        return nil
+    }
+
+    static func video(forSong song: SongModel) -> Video? {
+        if let video = video(forSongTitle: song.title, band: song.band) {
+            return video
+        }
+        if let ytid = song.resolvedYoutubeVideoId, !ytid.isEmpty {
+            return Video(id: song.id, title: song.title, band: song.band, youtubeVideoId: ytid)
         }
         return nil
     }

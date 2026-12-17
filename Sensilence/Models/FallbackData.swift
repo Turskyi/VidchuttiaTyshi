@@ -826,7 +826,9 @@ struct FallbackData {
                     Залиш мені трохи мене...
                     """,
                     band: .SENSE_OF_SILENCE,
-                    albumSlug: "crime"
+                    albumSlug: "crime",
+                    videoUrl: "https://www.youtube.com/watch?v=lJ2hAnzpEao",
+                    youtubeVideoId: "lJ2hAnzpEao"
                 ),
                 FallbackSong(
                     id: "song_crime_4",
