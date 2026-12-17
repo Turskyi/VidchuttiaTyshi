@@ -256,4 +256,16 @@ final class LanguageManager: @unchecked Sendable {
     var videosTitle: String {
         currentLanguage == .uk ? "Відео" : "Videos"
     }
+
+    var photosHeader: String {
+        currentLanguage == .uk ? "Світлини гурту" : "Band Photos"
+    }
+
+    var photosSubtitle: String {
+        currentLanguage == .uk ? "Архівні та концертні фото «Відчуття.Тиші»" : "Archive and live photos of Sense.Of.Silence"
+    }
+
+    func photoCountString(_ count: Int) -> String {
+        currentLanguage == .uk ? "Усі світлини (\(count))" : "All photos (\(count))"
+    }
 }

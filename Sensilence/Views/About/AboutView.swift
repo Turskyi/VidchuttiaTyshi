@@ -11,6 +11,7 @@ struct AboutView: View {
                     AboutHeaderView()
                     FanAppNoticeView()
                     BandHistoryView()
+                    BandPhotosView()
                     OfficialLinksView()
                     SupportContactView()
                 }
@@ -243,3 +244,257 @@ private struct LinkButton: View {
         }
     }
 }
+
+struct BandPhoto: Identifiable, Hashable {
+    let id: String
+    let url: String
+    let captionUk: String
+    let captionEn: String
+    let alt: String
+
+    func caption(for lang: AppLanguage) -> String {
+        lang == .uk ? captionUk : captionEn
+    }
+
+    static let allPhotos: [BandPhoto] = [
+        BandPhoto(
+            id: "vt",
+            url: "https://sensilence.vercel.app/images/band/vt.jpg",
+            captionUk: "Фото гурту",
+            captionEn: "Band photo",
+            alt: "Відчуття.Тиші — vt"
+        ),
+        BandPhoto(
+            id: "hero-singer-bw",
+            url: "https://sensilence.vercel.app/images/band/hero-singer-bw.jpg",
+            captionUk: "Соліст біля мікрофону",
+            captionEn: "Singer at the microphone",
+            alt: "Відчуття.Тиші — Hero singer black and white"
+        ),
+        BandPhoto(
+            id: "keys-hands-bw",
+            url: "https://sensilence.vercel.app/images/band/keys-hands-bw.jpg",
+            captionUk: "Гра на клавішних у чорно-білих тонах",
+            captionEn: "Playing keyboards in black and white",
+            alt: "Відчуття.Тиші — Keys hands black and white"
+        ),
+        BandPhoto(
+            id: "band-live-outside",
+            url: "https://sensilence.vercel.app/images/band/band-live-outside.jpg",
+            captionUk: "Виступ під відкритим небом",
+            captionEn: "Outdoor live performance",
+            alt: "Відчуття.Тиші — Band live outside"
+        ),
+        BandPhoto(
+            id: "band-studio-dark",
+            url: "https://sensilence.vercel.app/images/band/band-studio-dark.jpg",
+            captionUk: "Студійна фотосесія",
+            captionEn: "Dark studio photoshoot",
+            alt: "Відчуття.Тиші — Band in dark studio"
+        ),
+        BandPhoto(
+            id: "band-walking-forest",
+            url: "https://sensilence.vercel.app/images/band/band-walking-forest.jpg",
+            captionUk: "Прогулянка у лісі",
+            captionEn: "Walking in the forest",
+            alt: "Відчуття.Тиші — Band walking in forest"
+        ),
+        BandPhoto(
+            id: "dima-vt",
+            url: "https://sensilence.vercel.app/images/band/dima-vt.jpg",
+            captionUk: "Дмитро Турський (клавішні)",
+            captionEn: "Dmytro Turskyi (keyboards)",
+            alt: "Відчуття.Тиші — Dima vt"
+        ),
+        BandPhoto(
+            id: "live",
+            url: "https://sensilence.vercel.app/images/band/live.jpg",
+            captionUk: "Концертний виступ",
+            captionEn: "Live concert performance",
+            alt: "Відчуття.Тиші — Live performance"
+        ),
+        BandPhoto(
+            id: "live-keys-blue",
+            url: "https://sensilence.vercel.app/images/band/live-keys-blue.jpg",
+            captionUk: "Клавішні наживо у синьому світлі",
+            captionEn: "Live keyboards under blue lights",
+            alt: "Відчуття.Тиші — Live keys blue lighting"
+        ),
+        BandPhoto(
+            id: "shooting",
+            url: "https://sensilence.vercel.app/images/band/shooting.jpg",
+            captionUk: "Зйомки кліпу та фотосесія",
+            captionEn: "Music video shoot & photoshoot",
+            alt: "Відчуття.Тиші — Photoshoot"
+        ),
+        BandPhoto(
+            id: "band-lineup-outside",
+            url: "https://sensilence.vercel.app/images/band/band-lineup-outside.jpg",
+            captionUk: "Склад гурту на природі",
+            captionEn: "Band lineup outdoors",
+            alt: "Відчуття.Тиші — Band lineup outside"
+        )
+    ]
+}
+
+private struct BandPhotosView: View {
+    @State private var langManager = LanguageManager.shared
+    @State private var selectedPhotoIndex: Int? = nil
+
+    private let photos = BandPhoto.allPhotos
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(verbatim: langManager.photosHeader)
+                        .font(.title2)
+                        .fontWeight(.bold)
+                        .foregroundColor(.white)
+
+                    Text(verbatim: langManager.photosSubtitle)
+                        .font(.subheadline)
+                        .foregroundColor(Color.lightGreyText)
+                }
+
+                Spacer()
+
+                Text(verbatim: "\(photos.count)")
+                    .font(.caption.weight(.bold))
+                    .foregroundColor(.white)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 4)
+                    .background(Color.brandRed)
+                    .cornerRadius(12)
+            }
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 12) {
+                    ForEach(Array(photos.enumerated()), id: \.element.id) { index, photo in
+                        Button {
+                            selectedPhotoIndex = index
+                        } label: {
+                            AsyncImage(url: URL(string: photo.url)) { phase in
+                                switch phase {
+                                case .success(let image):
+                                    image
+                                        .resizable()
+                                        .aspectRatio(contentMode: .fill)
+                                case .failure:
+                                    Color.darkCardBackground
+                                        .overlay(
+                                            Image(systemName: "photo")
+                                                .foregroundColor(.brandRed)
+                                        )
+                                case .empty:
+                                    Color.darkCardBackground
+                                        .overlay(
+                                            ProgressView()
+                                                .tint(.white)
+                                        )
+                                @unknown default:
+                                    Color.darkCardBackground
+                                }
+                            }
+                            .frame(width: 160, height: 120)
+                            .clipped()
+                            .cornerRadius(10)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+        }
+        .fullScreenCover(item: Binding(
+            get: {
+                if let index = selectedPhotoIndex, index < photos.count {
+                    return PhotoDetailItem(index: index)
+                }
+                return nil
+            },
+            set: { newValue in
+                selectedPhotoIndex = newValue?.index
+            }
+        )) { item in
+            PhotoLightboxView(photos: photos, initialIndex: item.index)
+        }
+    }
+}
+
+private struct PhotoDetailItem: Identifiable {
+    let index: Int
+    var id: Int { index }
+}
+
+private struct PhotoLightboxView: View {
+    let photos: [BandPhoto]
+    @State var initialIndex: Int
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        ZStack {
+            Color.black.ignoresSafeArea()
+
+            VStack(spacing: 0) {
+                // Top Header Controls
+                HStack {
+                    Text(verbatim: "\(initialIndex + 1) / \(photos.count)")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundColor(.white.opacity(0.8))
+
+                    Spacer()
+
+                    Button {
+                        dismiss()
+                    } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .font(.title2)
+                            .foregroundColor(.white.opacity(0.8))
+                    }
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 16)
+                .padding(.bottom, 12)
+
+                // Swipeable Image Pager
+                TabView(selection: $initialIndex) {
+                    ForEach(Array(photos.enumerated()), id: \.element.id) { index, photo in
+                        VStack {
+                            Spacer()
+
+                            AsyncImage(url: URL(string: photo.url)) { phase in
+                                switch phase {
+                                case .success(let image):
+                                    image
+                                        .resizable()
+                                        .aspectRatio(contentMode: .fit)
+                                case .failure:
+                                    VStack(spacing: 8) {
+                                        Image(systemName: "photo.badge.exclamationmark")
+                                            .font(.largeTitle)
+                                            .foregroundColor(.brandRed)
+                                        Text("Failed to load photo")
+                                            .font(.caption)
+                                            .foregroundColor(.lightGreyText)
+                                    }
+                                case .empty:
+                                    ProgressView()
+                                        .tint(.white)
+                                        .scaleEffect(1.2)
+                                @unknown default:
+                                    EmptyView()
+                                }
+                            }
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+                            Spacer()
+                        }
+                        .tag(index)
+                    }
+                }
+                .tabViewStyle(.page(indexDisplayMode: .always))
+            }
+        }
+    }
+}
+

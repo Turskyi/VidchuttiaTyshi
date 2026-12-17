@@ -36,6 +36,9 @@
     "EN" : {
 
     },
+    "Failed to load photo" : {
+
+    },
     "Resume Auto-scrolling" : {
 
     },
@@ -105,6 +108,23 @@
     "Англомовний електронний/рок сайд-проєкт" : {
 
     },
+    "Відео" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Videos"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відео"
+          }
+        }
+      }
+    },
     "Відновити автопрокручування" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -124,23 +144,6 @@
     },
     "Відчуття.Тиші" : {
 
-    },
-    "Відео" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Videos"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Відео"
-          }
-        }
-      }
     },
     "Гурт заснували вокаліст Євген Довгий, барабанщик Дмитро Сандуленко та гітарист Семен Барабанов. У музиці гурту поєднуються інді-рокові балади й альтернативний рок із прогресивними експериментами; її ліричність контрастує з гучнішим, жорсткішим звучанням." : {
 
