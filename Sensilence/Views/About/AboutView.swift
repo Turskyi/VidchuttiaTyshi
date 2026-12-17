@@ -398,7 +398,7 @@ private struct BandPhotosView: View {
                                     Color.darkCardBackground
                                 }
                             }
-                            .frame(width: 160, height: 120)
+                            .frame(width: 135, height: 175, alignment: .top)
                             .clipped()
                             .cornerRadius(10)
                         }
