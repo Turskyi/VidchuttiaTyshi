@@ -17,6 +17,7 @@
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "663A8A5E30C52FDB0039D047"
                BuildableName = "Sensilence.app"
+               BlueprintName = "Sensilence"
                ReferencedContainer = "container:Sensilence.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -46,6 +47,7 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "663A8A5E30C52FDB0039D047"
             BuildableName = "Sensilence.app"
+            BlueprintName = "Sensilence"
             ReferencedContainer = "container:Sensilence.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
@@ -62,6 +64,7 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "663A8A5E30C52FDB0039D047"
             BuildableName = "Sensilence.app"
+            BlueprintName = "Sensilence"
             ReferencedContainer = "container:Sensilence.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>

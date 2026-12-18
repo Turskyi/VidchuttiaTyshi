@@ -372,7 +372,8 @@ private struct BandPhotosView: View {
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
-                    ForEach(Array(photos.enumerated()), id: \.element.id) { index, photo in
+                    ForEach(0..<photos.count, id: \.self) { index in
+                        let photo = photos[index]
                         Button {
                             selectedPhotoIndex = index
                         } label: {
@@ -399,10 +400,12 @@ private struct BandPhotosView: View {
                                 }
                             }
                             .frame(width: 135, height: 175, alignment: .top)
+                            .contentShape(Rectangle())
                             .clipped()
                             .cornerRadius(10)
                         }
                         .buttonStyle(.plain)
+                        .contentShape(Rectangle())
                     }
                 }
             }
@@ -419,6 +422,7 @@ private struct BandPhotosView: View {
             }
         )) { item in
             PhotoLightboxView(photos: photos, initialIndex: item.index)
+                .id(item.index)
         }
     }
 }
@@ -430,8 +434,13 @@ private struct PhotoDetailItem: Identifiable {
 
 private struct PhotoLightboxView: View {
     let photos: [BandPhoto]
-    @State var initialIndex: Int
+    @State private var selectedIndex: Int
     @Environment(\.dismiss) private var dismiss
+
+    init(photos: [BandPhoto], initialIndex: Int) {
+        self.photos = photos
+        self._selectedIndex = State(initialValue: initialIndex)
+    }
 
     var body: some View {
         ZStack {
@@ -440,7 +449,7 @@ private struct PhotoLightboxView: View {
             VStack(spacing: 0) {
                 // Top Header Controls
                 HStack {
-                    Text(verbatim: "\(initialIndex + 1) / \(photos.count)")
+                    Text(verbatim: "\(selectedIndex + 1) / \(photos.count)")
                         .font(.subheadline.weight(.semibold))
                         .foregroundColor(.white.opacity(0.8))
 
@@ -458,43 +467,80 @@ private struct PhotoLightboxView: View {
                 .padding(.top, 16)
                 .padding(.bottom, 12)
 
-                // Swipeable Image Pager
-                TabView(selection: $initialIndex) {
-                    ForEach(Array(photos.enumerated()), id: \.element.id) { index, photo in
-                        VStack {
-                            Spacer()
+                // Swipeable Image Pager with Navigation Overlay
+                ZStack {
+                    TabView(selection: $selectedIndex) {
+                        ForEach(0..<photos.count, id: \.self) { index in
+                            let photo = photos[index]
+                            VStack {
+                                Spacer()
 
-                            AsyncImage(url: URL(string: photo.url)) { phase in
-                                switch phase {
-                                case .success(let image):
-                                    image
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
-                                case .failure:
-                                    VStack(spacing: 8) {
-                                        Image(systemName: "photo.badge.exclamationmark")
-                                            .font(.largeTitle)
-                                            .foregroundColor(.brandRed)
-                                        Text("Failed to load photo")
-                                            .font(.caption)
-                                            .foregroundColor(.lightGreyText)
+                                AsyncImage(url: URL(string: photo.url)) { phase in
+                                    switch phase {
+                                    case .success(let image):
+                                        image
+                                            .resizable()
+                                            .aspectRatio(contentMode: .fit)
+                                    case .failure:
+                                        VStack(spacing: 8) {
+                                            Image(systemName: "photo.badge.exclamationmark")
+                                                .font(.largeTitle)
+                                                .foregroundColor(.brandRed)
+                                            Text("Failed to load photo")
+                                                .font(.caption)
+                                                .foregroundColor(.lightGreyText)
+                                        }
+                                    case .empty:
+                                        ProgressView()
+                                            .tint(.white)
+                                            .scaleEffect(1.2)
+                                    @unknown default:
+                                        EmptyView()
                                     }
-                                case .empty:
-                                    ProgressView()
-                                        .tint(.white)
-                                        .scaleEffect(1.2)
-                                @unknown default:
-                                    EmptyView()
                                 }
-                            }
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-                            Spacer()
+                                Spacer()
+                            }
+                            .tag(index)
                         }
-                        .tag(index)
                     }
+                    .conditionalPageTabViewStyle()
+
+                    // Left / Right Navigation Buttons
+                    HStack {
+                        if selectedIndex > 0 {
+                            Button {
+                                withAnimation {
+                                    selectedIndex -= 1
+                                }
+                            } label: {
+                                Image(systemName: "chevron.left.circle.fill")
+                                    .font(.system(size: 36))
+                                    .foregroundColor(.white.opacity(0.7))
+                                    .padding()
+                            }
+                            .buttonStyle(.plain)
+                        }
+
+                        Spacer()
+
+                        if selectedIndex < photos.count - 1 {
+                            Button {
+                                withAnimation {
+                                    selectedIndex += 1
+                                }
+                            } label: {
+                                Image(systemName: "chevron.right.circle.fill")
+                                    .font(.system(size: 36))
+                                    .foregroundColor(.white.opacity(0.7))
+                                    .padding()
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(.horizontal, 8)
                 }
-                .conditionalPageTabViewStyle()
             }
         }
     }
