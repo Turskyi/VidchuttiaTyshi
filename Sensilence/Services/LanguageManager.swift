@@ -169,8 +169,28 @@ final class LanguageManager: @unchecked Sendable {
         currentLanguage == .uk ? "Посилання" : "Official Links"
     }
 
-    var websiteLabel: String {
-        currentLanguage == .uk ? "Вебсайт (sensilence.turskyi.com)" : "Website (sensilence.turskyi.com)"
+    var officialWebsiteLabel: String {
+        currentLanguage == .uk ? "Офіційний сайт гурту" : "Official band website"
+    }
+
+    var officialWebsiteDomain: String {
+        "sensilence.com"
+    }
+
+    var officialWebsiteUrl: String {
+        "https://sensilence.com"
+    }
+
+    var lyricsArchiveLabel: String {
+        currentLanguage == .uk ? "Тексти пісень і караоке" : "Lyrics and karaoke archive"
+    }
+
+    var lyricsArchiveDomain: String {
+        "vidchuttiatyshi.com"
+    }
+
+    var lyricsArchiveUrl: String {
+        "https://vidchuttiatyshi.com"
     }
 
     var wikipediaLabel: String {

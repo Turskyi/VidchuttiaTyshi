@@ -157,11 +157,48 @@ private struct OfficialLinksView: View {
                 .foregroundColor(.white)
 
             VStack(spacing: 10) {
-                LinkButton(title: langManager.websiteLabel, urlString: "https://sensilence.turskyi.com", icon: "globe")
-                LinkButton(title: "Instagram", urlString: "https://www.instagram.com/sensilence/", icon: "camera")
-                LinkButton(title: "Facebook", urlString: "https://www.facebook.com/sensilence", icon: "hand.thumbsup")
-                LinkButton(title: "YouTube", urlString: "https://www.youtube.com/@sensilence", icon: "play.rectangle")
-                LinkButton(title: langManager.wikipediaLabel, urlString: langManager.wikipediaUrl, icon: "book")
+                LinkButton(
+                    title: langManager.officialWebsiteLabel,
+                    subtitle: langManager.officialWebsiteDomain,
+                    urlString: langManager.officialWebsiteUrl,
+                    icon: "globe"
+                )
+                LinkButton(
+                    title: langManager.lyricsArchiveLabel,
+                    subtitle: langManager.lyricsArchiveDomain,
+                    urlString: langManager.lyricsArchiveUrl,
+                    icon: "globe"
+                )
+                LinkButton(
+                    title: "Apple Music",
+                    urlString: "https://music.apple.com/ca/artist/vidchuttya-tyshi/668763802",
+                    icon: "music.note"
+                )
+                LinkButton(
+                    title: "Bandcamp",
+                    urlString: "https://sensilence.bandcamp.com",
+                    icon: "headphones"
+                )
+                LinkButton(
+                    title: "Instagram",
+                    urlString: "https://www.instagram.com/sensilence/",
+                    icon: "camera"
+                )
+                LinkButton(
+                    title: "Facebook",
+                    urlString: "https://www.facebook.com/sensilence",
+                    icon: "hand.thumbsup"
+                )
+                LinkButton(
+                    title: "YouTube",
+                    urlString: "https://www.youtube.com/@sensilence",
+                    icon: "play.rectangle"
+                )
+                LinkButton(
+                    title: langManager.wikipediaLabel,
+                    urlString: langManager.wikipediaUrl,
+                    icon: "book"
+                )
             }
         }
     }
@@ -197,11 +234,11 @@ private struct SupportContactView: View {
                     }
                 }
 
-                if let mailURL = URL(string: "mailto:dmytro@turskyi.com") {
+                if let mailURL = URL(string: "mailto:support@vidchuttiatyshi.com") {
                     Link(destination: mailURL) {
                         HStack {
                             Image(systemName: "envelope.fill")
-                            Text("dmytro@turskyi.com")
+                            Text("support@vidchuttiatyshi.com")
                         }
                         .font(.subheadline.weight(.semibold))
                         .padding(.vertical, 10)
@@ -218,6 +255,7 @@ private struct SupportContactView: View {
 
 private struct LinkButton: View {
     let title: String
+    var subtitle: String? = nil
     let urlString: String
     let icon: String
 
@@ -228,11 +266,18 @@ private struct LinkButton: View {
                     Image(systemName: icon)
                         .foregroundColor(Color.brandRed)
                         .frame(width: 24)
-                    Text(verbatim: title)
-                        .font(.subheadline)
-                        .foregroundColor(.white)
-                        .minimumScaleFactor(0.8)
-                        .lineLimit(1)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(verbatim: title)
+                            .font(.subheadline)
+                            .foregroundColor(.white)
+                            .minimumScaleFactor(0.8)
+                            .lineLimit(1)
+                        if let subtitle = subtitle, !subtitle.isEmpty {
+                            Text(verbatim: subtitle)
+                                .font(.caption)
+                                .foregroundColor(Color.lightGreyText)
+                        }
+                    }
                     Spacer()
                     Image(systemName: "arrow.up.right")
                         .font(.caption)

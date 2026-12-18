@@ -93,4 +93,4 @@ Offline fallback data is bundled directly inside `FallbackData.swift`. If the ba
 
 ## Support & Contact
 - **Support Page**: [https://turskyi.com/#/support](https://turskyi.com/#/support)
-- **Developer Email**: [dmytro@turskyi.com](mailto:dmytro@turskyi.com)
+- **Support Email**: [support@vidchuttiatyshi.com](mailto:support@vidchuttiatyshi.com)

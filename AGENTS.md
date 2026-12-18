@@ -36,7 +36,7 @@ Every AI Agent working on this repository MUST strictly follow these rules.
    - Respect `.gitignore`. Never commit `build/`, `DerivedData/`, `xcuserdata/`, `.env`, certificates, or private keys.
 10. **Error Pattern**:
     - All runtime audio/network errors must present a consistent error state: Problem message + Support link (`https://turskyi.com/#/support`) + "Report to Developer" button.
-    - "Report to Developer" launches `mailto:dmytro@turskyi.com` with prefilled system details (App version, iOS version, device model, song title, error log).
+    - "Report to Developer" launches `mailto:support@vidchuttiatyshi.com` with prefilled system details (App version, iOS version, device model, song title, error log).
 11. **Missing Features & Capabilities**:
     - If a feature, entitlement, capability, or resource required for implementation does not exist in the project, you MUST first create it or explicitly ask the user to create/provision it. Never assume non-existent capabilities exist.
 

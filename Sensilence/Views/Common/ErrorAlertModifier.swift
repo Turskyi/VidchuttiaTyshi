@@ -41,7 +41,7 @@ struct ErrorAlertModifier: ViewModifier {
         Error Details: \(errorDetails)
         """
         let encodedBody = bodyText.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
-        return URL(string: "mailto:dmytro@turskyi.com?subject=\(subject)&body=\(encodedBody)")!
+        return URL(string: "mailto:support@vidchuttiatyshi.com?subject=\(subject)&body=\(encodedBody)")!
     }
 
     func body(content: Content) -> some View {
