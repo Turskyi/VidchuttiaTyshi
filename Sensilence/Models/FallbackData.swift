@@ -1,8 +1,6 @@
 import Foundation
 
 struct FallbackData {
-    static let karaokeBaseUrl = "https://raw.githubusercontent.com/Turskyi/sensilence/main/public/audio/karaoke/"
-
     struct FallbackSong {
         let id: String
         let title: String
@@ -44,7 +42,7 @@ struct FallbackData {
                     trackNumber: 1,
                     coverUrl: "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1",
                     audioUrl: "https://dl.dropboxusercontent.com/s/rejj8j70vfrqkhx/vidchuttjatishi_zima.mp3?dl=1",
-                    karaokeAudioUrl: karaokeBaseUrl + "zima-instrumental.mp3",
+                    karaokeAudioUrl: "https://dl.dropboxusercontent.com/scl/fi/euliunjj8jq8yk5m3km6r/zima-instrumental.mp3?rlkey=02qaic58nvwya0qhun396yz7a&st=bza11jfz&raw=1",
                     lyrics: """
                     Барвисті бліки на волоссі
                     Розмокнуть, зникнуть, не збудуться.
@@ -88,7 +86,7 @@ struct FallbackData {
                     trackNumber: 2,
                     coverUrl: "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1",
                     audioUrl: "https://dl.dropboxusercontent.com/s/21fq52yct8doqcs/vidchuttjatishi_noli_respicere.mp3?dl=1",
-                    karaokeAudioUrl: karaokeBaseUrl + "noli-respicere-instrumental.mp3",
+                    karaokeAudioUrl: "https://dl.dropboxusercontent.com/scl/fi/xi2f1gmkomlyc1m59ljsi/noli-respicere-instrumental.mp3?rlkey=8yl477j1lu4g3zt9me4cjv5en&st=n9sf8z3z&raw=1",
                     lyrics: """
                     Приспів:
                     Просто іди... Пробач за все... |
@@ -179,7 +177,7 @@ struct FallbackData {
                     trackNumber: 3,
                     coverUrl: "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1",
                     audioUrl: "https://dl.dropboxusercontent.com/s/rkyxorqro17mmpg/vidchuttjatishi_vostann.mp3?dl=1",
-                    karaokeAudioUrl: karaokeBaseUrl + "vostannye-instrumental.mp3",
+                    karaokeAudioUrl: "https://dl.dropboxusercontent.com/scl/fi/u0oz4kos3nxoxq5odlcq5/vostannye-instrumental.mp3?rlkey=2xr504yf58gwmjm61z0gyyl6o&st=flaj43o2&raw=1",
                     lyrics: """
                     В тобі і в собі наяву й уві сні шукав...
                     У дивних словах, у власних думках блукав...
@@ -235,7 +233,7 @@ struct FallbackData {
                     trackNumber: 4,
                     coverUrl: "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1",
                     audioUrl: "https://dl.dropboxusercontent.com/s/qr89gp2hbz625r8/v_dchuttya_tish_smak_mogo_zabuttya.mp3?dl=1",
-                    karaokeAudioUrl: karaokeBaseUrl + "smak-mogo-zabuttya-instrumental.mp3",
+                    karaokeAudioUrl: "https://dl.dropboxusercontent.com/scl/fi/ffprxzqedho8sw4nmykr2/smak-mogo-zabuttya-instrumental.mp3?rlkey=2946jzrgfirei37nm4ziolmv0&st=yb7spjql&raw=1",
                     lyrics: """
                     Ти - смак мого забуття!  | (2)
 
@@ -292,7 +290,7 @@ struct FallbackData {
                     trackNumber: 5,
                     coverUrl: "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1",
                     audioUrl: "https://dl.dropboxusercontent.com/s/km6ghrarkxtmh8d/v_dchuttya_tish_promen.mp3?dl=1",
-                    karaokeAudioUrl: karaokeBaseUrl + "promeni-instrumental.mp3",
+                    karaokeAudioUrl: "https://dl.dropboxusercontent.com/scl/fi/m1pfhbj5d9sa7cb7hlmb0/promeni-instrumental.mp3?rlkey=2usoa2uch57197gjjxeo337at&st=ssb9krxq&raw=1",
                     lyrics: """
                     Все, розірване все, зруйноване вщент,
                     Той самий момент, коли зникає небо!
@@ -347,7 +345,7 @@ struct FallbackData {
                     trackNumber: 6,
                     coverUrl: "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1",
                     audioUrl: "https://dl.dropboxusercontent.com/s/lomxsrjdwwu9nx1/v_dchuttya_tish_bezodnya.mp3?dl=1",
-                    karaokeAudioUrl: karaokeBaseUrl + "bezodnya-instrumental.mp3",
+                    karaokeAudioUrl: "https://dl.dropboxusercontent.com/scl/fi/049jysojnhqdfmfzme004/bezodnya-instrumental.mp3?rlkey=nyx1fsncxnhbok47xv20megxt&st=kp53mwn0&raw=1",
                     lyrics: """
                     Спи в мені, моя жива безодня...
                     Спи й не бійсь, ще дихаю сьогодні...
@@ -414,7 +412,7 @@ struct FallbackData {
                     trackNumber: 7,
                     coverUrl: "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1",
                     audioUrl: "https://dl.dropboxusercontent.com/s/9aotpzh7bih21sz/v_dchuttya_tish_ne_kraj.mp3?dl=1",
-                    karaokeAudioUrl: karaokeBaseUrl + "ne-kraj-instrumental.mp3",
+                    karaokeAudioUrl: "https://dl.dropboxusercontent.com/scl/fi/4cmmdixmug3wynex4d69y/ne-kraj-instrumental.mp3?rlkey=pqq4ox78e6yjtqkk9k4flrqaj&st=nes1z6d8&raw=1",
                     lyrics: """
                     Пусти...
                     Немає шансу довести,
@@ -455,7 +453,7 @@ struct FallbackData {
                     trackNumber: 8,
                     coverUrl: "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1",
                     audioUrl: "https://dl.dropboxusercontent.com/s/q8fajbsf4mei35s/v_dchuttya_tish_znovu_strah.mp3?dl=1",
-                    karaokeAudioUrl: karaokeBaseUrl + "znovu-strakh-instrumental.mp3",
+                    karaokeAudioUrl: "https://dl.dropboxusercontent.com/scl/fi/xaqk1s34gw0t151whfm8s/znovu-strakh-instrumental.mp3?rlkey=ybii7mbqj9p3im5ymzthlhw1i&st=yz3d9hke&raw=1",
                     lyrics: """
                     Я так хочу
                     Забутися в світі твоїх снів...
@@ -517,7 +515,7 @@ struct FallbackData {
                     trackNumber: 9,
                     coverUrl: "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1",
                     audioUrl: "https://dl.dropboxusercontent.com/s/vdks9vbgxpagu3l/vidchuttjatishi_navpil.mp3?dl=1",
-                    karaokeAudioUrl: karaokeBaseUrl + "navpil-instrumental.mp3",
+                    karaokeAudioUrl: "https://dl.dropboxusercontent.com/scl/fi/e1dbm0frvjjvxp9nym9u1/navpil-instrumental.mp3?rlkey=x3hou4w3ndhfp6yelul66dtx1&st=v7setw7k&raw=1",
                     lyrics: """
                     Невчасний
                     У кожному своєму подиху
@@ -572,7 +570,7 @@ struct FallbackData {
                     trackNumber: 10,
                     coverUrl: "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1",
                     audioUrl: "https://dl.dropboxusercontent.com/s/10z7nl8nrs31cx0/v_dchuttya_tish_zapyastya.mp3?dl=1",
-                    karaokeAudioUrl: karaokeBaseUrl + "zapyastya-instrumental.mp3",
+                    karaokeAudioUrl: "https://dl.dropboxusercontent.com/scl/fi/d0w70g2t1gppux6w4rn6t/zapyastya-instrumental.mp3?rlkey=edmmhpg7h50bf2y8g9e7ttyx5&st=vq9a1vdj&raw=1",
                     lyrics: """
                     Сполоханий спогад забився в куті,
                     Розверзлося небо,
@@ -621,7 +619,7 @@ struct FallbackData {
                     trackNumber: 11,
                     coverUrl: "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1",
                     audioUrl: "https://dl.dropboxusercontent.com/s/uwm86lkgg7yhiae/vidchuttjatishi_padaju.mp3?dl=1",
-                    karaokeAudioUrl: karaokeBaseUrl + "padayu-instrumental.mp3",
+                    karaokeAudioUrl: "https://dl.dropboxusercontent.com/scl/fi/4b6p7kol52wz02dja04f0/padayu-instrumental.mp3?rlkey=9li9bix7rdbf3dpimk5eqqm70&st=icr9ojmm&raw=1",
                     lyrics: """
                     У димне марево закутаний,
                     Мій сон забився в тінь,
@@ -657,7 +655,7 @@ struct FallbackData {
                     trackNumber: 12,
                     coverUrl: "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1",
                     audioUrl: "https://dl.dropboxusercontent.com/s/ws2eqsqpz0k9c4g/vidchuttjatishi_navesni.mp3?dl=1",
-                    karaokeAudioUrl: karaokeBaseUrl + "navesni-instrumental.mp3",
+                    karaokeAudioUrl: "https://dl.dropboxusercontent.com/scl/fi/xya7924x5ljnubekbdwic/navesni-instrumental.mp3?rlkey=fek34l64hnf1040cicxhqsvsn&st=07aynn81&raw=1",
                     lyrics: """
                     Стираю з тіла знак
                     Знімаю плісняву з очей
@@ -691,7 +689,7 @@ struct FallbackData {
                     trackNumber: 13,
                     coverUrl: "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1",
                     audioUrl: "https://dl.dropboxusercontent.com/s/euvixrmvq1mz298/v_dchuttya_tish_alesya.mp3?dl=1",
-                    karaokeAudioUrl: karaokeBaseUrl + "alesya-instrumental.mp3",
+                    karaokeAudioUrl: "https://dl.dropboxusercontent.com/scl/fi/ijet03emf26g06phafmz7/alesya-instrumental.mp3?rlkey=acxooaut7qsis4xfysb4cl8s8&st=1zuq3o3z&raw=1",
                     lyrics: """
                     Бывай, абуджаная, сэрцам дарагая.
                     Чаму так горка – ні магу я зразумець.
@@ -728,7 +726,7 @@ struct FallbackData {
                     trackNumber: 1,
                     coverUrl: "https://dl.dropboxusercontent.com/s/z8teg5p90400o8b/pic_crime_cover.jpg?dl=1",
                     audioUrl: "https://dl.dropboxusercontent.com/s/efbpgqzlq5thjw5/vdchuttya_tsh_do_astart.mp3?dl=1",
-                    karaokeAudioUrl: karaokeBaseUrl + "do-astarty-instrumental.mp3",
+                    karaokeAudioUrl: "https://dl.dropboxusercontent.com/scl/fi/p06cbvojhkktl4mpmtvv0/do-astarty-instrumental.mp3?rlkey=isuxhhtlxf4hoab6sdn8pbr49&st=80skbl2q&raw=1",
                     lyrics: """
                     Куплет 1
                     Ти можеш знищити всі свої щити чи піти
@@ -764,7 +762,7 @@ struct FallbackData {
                     trackNumber: 2,
                     coverUrl: "https://dl.dropboxusercontent.com/s/z8teg5p90400o8b/pic_crime_cover.jpg?dl=1",
                     audioUrl: "https://dl.dropboxusercontent.com/s/w7lf917wx95p2sh/v_dchuttya_tish_angelscream.mp3?dl=1",
-                    karaokeAudioUrl: karaokeBaseUrl + "angelscream-instrumental.mp3",
+                    karaokeAudioUrl: "https://dl.dropboxusercontent.com/scl/fi/xd4qpoo01ruvjpvbslb23/angelscream-instrumental.mp3?rlkey=o0b24e8wl3dntxs1crwytxqd7&st=4d3ftr67&raw=1",
                     lyrics: """
                     Інтро
                     Oh! Oh!
@@ -836,7 +834,7 @@ struct FallbackData {
                     trackNumber: 4,
                     coverUrl: "https://dl.dropboxusercontent.com/s/z8teg5p90400o8b/pic_crime_cover.jpg?dl=1",
                     audioUrl: "https://dl.dropboxusercontent.com/s/iffhhdwy0pe8i61/vdchuttya_tish_ne_khotv.mp3?dl=1",
-                    karaokeAudioUrl: karaokeBaseUrl + "ne-khotiv-instrumental.mp3",
+                    karaokeAudioUrl: "https://dl.dropboxusercontent.com/scl/fi/0prbgjnwko59noza0d8wh/ne-khotiv-instrumental.mp3?rlkey=u4w6doiebvaaob77gm0g7sm4p&st=jfipxbke&raw=1",
                     lyrics: """
                     Куплет 1
                     ламані мої почуття у слід
@@ -870,7 +868,7 @@ struct FallbackData {
                     trackNumber: 5,
                     coverUrl: "https://dl.dropboxusercontent.com/s/z8teg5p90400o8b/pic_crime_cover.jpg?dl=1",
                     audioUrl: "https://dl.dropboxusercontent.com/s/5n9pkv2zqwt8ezg/vdchuttya_tish_zlochin.mp3?dl=1",
-                    karaokeAudioUrl: karaokeBaseUrl + "zlochin-instrumental.mp3",
+                    karaokeAudioUrl: "https://dl.dropboxusercontent.com/scl/fi/1nwsf0x2y5ycz38i7s8jn/zlochin-instrumental.mp3?rlkey=gmrg7gqgpbui2gn8e4ih2stie&st=sef9zk78&raw=1",
                     lyrics: """
                     Куплет 1
                     Просив у вітру поступитися упертістю мені, аби все було в самовитості
@@ -1121,7 +1119,7 @@ struct FallbackData {
                     trackNumber: 2,
                     coverUrl: "https://dl.dropboxusercontent.com/s/zimzody148ljo1d/pic_vt_cover.jpg?dl=1",
                     audioUrl: "https://dl.dropboxusercontent.com/s/uekwyrwmdlbyxxs/sense_of_silence_fly_away.mp3?dl=1",
-                    karaokeAudioUrl: karaokeBaseUrl + "vidlitay-demo-instrumental.mp3",
+                    karaokeAudioUrl: "https://dl.dropboxusercontent.com/scl/fi/azj03sf419a09v9xsuvsm/vidlitay-demo-instrumental.mp3?rlkey=eggzyf9wcnowx6nnyhewqtj7t&st=ik8091ki&raw=1",
                     lyrics: """
                     Мої думки в повітрі розсипані,
                     Сповиті солодкими снами дикими,
@@ -1141,7 +1139,7 @@ struct FallbackData {
                     trackNumber: 3,
                     coverUrl: "https://dl.dropboxusercontent.com/s/wxjck5v5ilvzest/pic_whisper_cover.jpg?dl=1",
                     audioUrl: "https://dl.dropboxusercontent.com/s/2okcrty6yu12onu/sense_of_silence_whisper.mp3?dl=1",
-                    karaokeAudioUrl: karaokeBaseUrl + "shepit-instrumental.mp3",
+                    karaokeAudioUrl: "https://dl.dropboxusercontent.com/scl/fi/thwy4mowxzabspuvq0l7r/shepit-instrumental.mp3?rlkey=psxp98w2py7hi2x2qwopcbd75&st=pfe0stn4&raw=1",
                     lyrics: """
                     Хвилинами вологими долонями, вона ґортається ранкової імли
                     Іде босоніж, геть не розбираючи шляху, до сліз кричить, але мовчать вони
@@ -1162,7 +1160,7 @@ struct FallbackData {
                     trackNumber: 4,
                     coverUrl: "https://dl.dropboxusercontent.com/s/v6iqiiuk19p9upj/pic_hate_number_cover.jpg?dl=1",
                     audioUrl: "https://dl.dropboxusercontent.com/s/6chfkej0hugac0z/sense_of_silence_hate_number.mp3?dl=1",
-                    karaokeAudioUrl: karaokeBaseUrl + "chyslo-nenavysti-instrumental.mp3",
+                    karaokeAudioUrl: "https://dl.dropboxusercontent.com/scl/fi/3ty0w4axhd9dzpek51f26/chyslo-nenavysti-instrumental.mp3?rlkey=kx8u6w1sjymgkrr8lkdqeqtvw&st=fg5kfmpq&raw=1",
                     lyrics: """
                     Число ненависті штовхає кров по тілу
                     Воно кипить, пульсує - ти ж не так хотіла, правда?
@@ -1213,7 +1211,7 @@ struct FallbackData {
                     trackNumber: 1,
                     coverUrl: "https://dl.dropboxusercontent.com/s/66v5kzgi01gcda0/ic_za.webp?dl=1",
                     audioUrl: "https://dl.dropboxusercontent.com/s/bx0vcz2ph8ntngu/zigmund_afraid_abroad.mp3?dl=1",
-                    karaokeAudioUrl: karaokeBaseUrl + "abroad-instrumental.mp3",
+                    karaokeAudioUrl: "https://dl.dropboxusercontent.com/scl/fi/51tz17ijxx1r0mf60qs5y/abroad-instrumental.mp3?rlkey=mpu6pn596p3una7a26ekvie86&st=ft6mb9kx&raw=1",
                     lyrics: """
                     Куплет 1:
                     Cars and massive sidewalks, people in velvet coats, cities without highways
@@ -1250,7 +1248,7 @@ struct FallbackData {
                     trackNumber: 3,
                     coverUrl: "https://dl.dropboxusercontent.com/s/2dffvikunch56vs/pwm.webp?dl=1",
                     audioUrl: "https://dl.dropboxusercontent.com/s/5960o0g06ejai9m/zigmund_afraid_pleasure_was_mine.mp3?dl=1",
-                    karaokeAudioUrl: karaokeBaseUrl + "pleasure-was-mine-instrumental.mp3",
+                    karaokeAudioUrl: "https://dl.dropboxusercontent.com/scl/fi/50maqv52540uz2xnybesj/pleasure-was-mine-instrumental.mp3?rlkey=j58cycu5yme9amldi7sq7i7wg&st=wnbtclen&raw=1",
                     lyrics: """
                     end this
                     let's end this
